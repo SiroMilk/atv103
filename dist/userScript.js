@@ -12,7 +12,7 @@
  */
 
 var AVS_CONFIG = {
-  version: '1.0.0',
+  version: '1.0.1',
 
   // Keyword tokens of script/iframe/image/link URLs to block from loading
   blockedUrlPatterns: [
@@ -1255,6 +1255,10 @@ var AVS_REMOTE = (function () {
 
   // Phase 2: DOM Ready UI construction + Remote engine
   function onReady() {
+    if (!document.body) {
+      setTimeout(onReady, 50);
+      return;
+    }
     AVS_UI.injectCss(AVS_TV_CSS);
     AVS_BLOCKER.initDom();
     AVS_UI.initDom();

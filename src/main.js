@@ -18,6 +18,10 @@
 
   // Phase 2: DOM Ready UI construction + Remote engine
   function onReady() {
+    if (!document.body) {
+      setTimeout(onReady, 50);
+      return;
+    }
     AVS_UI.injectCss(AVS_TV_CSS);
     AVS_BLOCKER.initDom();
     AVS_UI.initDom();

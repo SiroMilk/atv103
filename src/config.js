@@ -6,7 +6,7 @@
  */
 
 var AVS_CONFIG = {
-  version: '1.0.0',
+  version: '1.0.1',
 
   // Keyword tokens of script/iframe/image/link URLs to block from loading
   blockedUrlPatterns: [

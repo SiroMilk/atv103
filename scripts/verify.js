@@ -186,7 +186,7 @@ function testManifest() {
   assert.strictEqual(pkg.packageType, 'mods');
   assert.strictEqual(pkg.websiteURL, 'https://animevietsub.xyz');
   assert.strictEqual(pkg.main, 'dist/userScript.js');
-  assert.strictEqual(pkg.evaluateScriptOnDocumentStart, true);
+  assert.ok(!pkg.evaluateScriptOnDocumentStart, 'evaluateScriptOnDocumentStart must be omitted/false so TizenBrew Modules.jsx navigates on OK');
   assert.ok(Array.isArray(pkg.keys) && pkg.keys.length >= 10);
   assert.ok(fs.existsSync(path.join(ROOT, pkg.main)), 'package.json main file must exist');
   console.log('[PASS] TizenBrew package.json manifest schema valid');
