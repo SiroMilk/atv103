@@ -269,10 +269,90 @@ function testPlayerFallback() {
   console.log('[PASS] ES5 player fallback & Chromium 47/56 polyfills (6/6 assertions)');
 }
 
+function testIframeShieldAndUiFixes() {
+  var bundle = fs.readFileSync(DIST_FILE, 'utf8');
+  var uiSrc = fs.readFileSync(path.join(ROOT, 'src', 'ui.js'), 'utf8');
+  var cssSrc = fs.readFileSync(path.join(ROOT, 'src', 'tv-ui.css'), 'utf8');
+
+  assert.strictEqual(uiSrc.indexOf('avstv-hintbar'), -1, 'bottom hint bar must be removed from ui.js');
+  assert.strictEqual(uiSrc.indexOf('\\u23ee'), -1, 'unsupported square-box arrow glyph must be removed');
+  assert.ok(cssSrc.indexOf('.watch-notice') !== -1 && cssSrc.indexOf('.alert.alert-info') !== -1, 'white watch notice strip must be hidden in CSS');
+
+  // Simulate child iframe context (window.top !== window.self)
+  var parentMessages = [];
+  var listeners = {};
+  var videoPlayed = false;
+  var fakeVideo = {
+    paused: true,
+    currentTime: 30,
+    play: function () { this.paused = false; videoPlayed = true; },
+    pause: function () { this.paused = true; }
+  };
+
+  var sandbox = {
+    innerWidth: 1240,
+    innerHeight: 698,
+    outerWidth: 1920,
+    outerHeight: 1080,
+    console: { log: function (x) { return String(x); }, dir: function () {}, table: function () {} },
+    alert: function () { throw new Error('alert should be suppressed'); },
+    open: function () { return { bad: true }; },
+    document: {
+      querySelector: function (sel) { return sel === 'video' ? fakeVideo : null; }
+    },
+    addEventListener: function (ev, fn) { listeners[ev] = fn; },
+    setTimeout: setTimeout,
+    setInterval: setInterval,
+    parent: { postMessage: function (msg) { parentMessages.push(msg); } },
+    top: { isTop: true }
+  };
+  sandbox.window = sandbox;
+  sandbox.self = sandbox;
+
+  vm.runInNewContext(bundle, sandbox);
+
+  // 1. Console getter trap must NOT fire
+  var getterFired = false;
+  var trap = {};
+  Object.defineProperty(trap, 'id', {
+    get: function () { getterFired = true; return 'trap'; }
+  });
+  sandbox.console.log(trap);
+  sandbox.console.dir(trap);
+  sandbox.console.table([trap]);
+  assert.strictEqual(getterFired, false, 'console traps must never evaluate getters inside iframe');
+
+  // 2. Dynamic debugger via Function / constructor must be stripped
+  var r1 = vm.runInNewContext('Function("debugger; return 42;")()', sandbox);
+  var r2 = vm.runInNewContext('(function(){}).constructor("debugger; return 7;")()', sandbox);
+  assert.strictEqual(r1, 42, 'Function("debugger") must strip debugger keyword');
+  assert.strictEqual(r2, 7, 'Function.prototype.constructor("debugger") must strip debugger keyword');
+
+  // 3. outerWidth/outerHeight normalized to innerWidth/innerHeight
+  assert.strictEqual(sandbox.outerWidth, 1240, 'outerWidth must match innerWidth inside iframe');
+  assert.strictEqual(sandbox.outerHeight, 698, 'outerHeight must match innerHeight inside iframe');
+
+  // 4. window.open blocked inside iframe
+  assert.strictEqual(sandbox.open('https://popup.local'), null, 'window.open must be blocked in iframe');
+
+  // 5. Remote bridge: postMessage media play + Back key forwarding
+  assert.strictEqual(typeof listeners.message, 'function', 'iframe must listen for avstv_media postMessage');
+  listeners.message({ data: { type: 'avstv_media', action: 'playpause' } });
+  assert.strictEqual(videoPlayed, true, 'avstv_media playpause must start video in iframe');
+
+  assert.strictEqual(typeof listeners.keydown, 'function', 'iframe must listen for keydown');
+  listeners.keydown({ keyCode: 10009, preventDefault: function () {}, stopPropagation: function () {} });
+  assert.strictEqual(parentMessages.length, 1, 'Back key inside iframe must forward to parent');
+  assert.strictEqual(parentMessages[0].keyCode, 10009);
+
+  console.log('[PASS] Iframe DevTools shield, remote bridge & v1.0.3 UI fixes (8/8 assertions)');
+}
+
 testManifest();
 testSpatialNavigation();
 testBlockerInSandbox();
 testLiveHtmlSelectors();
 testScrollCompatibility();
 testPlayerFallback();
+testIframeShieldAndUiFixes();
 console.log('ALL VERIFICATION CHECKS PASSED');

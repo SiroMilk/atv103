@@ -55,6 +55,11 @@ footer.Footer,
 .social-button,
 .announcement,
 .notif-300,
+.watch-notice,
+.box-content.alerts,
+.alert.alert-info,
+#episode-search,
+#episode-search-meta,
 #loading,
 header.Header.MnBrCn {
   display: none !important;
@@ -116,7 +121,7 @@ html.avstv-active .Body.Container {
   max-width: 1720px !important;
   width: 91% !important;
   margin: 0 auto !important;
-  padding: 90px 0 84px 0 !important;
+  padding: 90px 0 44px 0 !important;
 }
 
 /* Native TV Top Navigation Bar */
@@ -655,21 +660,41 @@ html.avstv-active #links-backup {
   flex-wrap: wrap !important;
   -webkit-justify-content: center !important;
   justify-content: center !important;
-  margin: 0 auto 20px auto !important;
+  -webkit-align-items: center !important;
+  align-items: center !important;
+  margin: 0 auto 22px auto !important;
   max-width: 1240px !important;
+  color: #cbd5e1 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+
+html.avstv-active #links-backup span,
+html.avstv-active #links-backup p,
+html.avstv-active #links-backup strong,
+html.avstv-active #links-backup label {
+  color: #cbd5e1 !important;
+  font-size: 18px !important;
+  margin: 0 10px 0 0 !important;
 }
 
 html.avstv-active #links-backup a {
   display: inline-block !important;
+  height: auto !important;
+  min-height: 44px !important;
+  line-height: 22px !important;
   background: #131c2e !important;
-  color: #cbd5e1 !important;
+  color: #e2e8f0 !important;
   border: 2px solid #263552 !important;
   border-radius: 10px !important;
-  padding: 9px 18px !important;
-  margin: 4px 6px !important;
+  padding: 10px 22px !important;
+  margin: 4px 8px !important;
   font-size: 17px !important;
   font-weight: 700 !important;
   text-decoration: none !important;
+  vertical-align: middle !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
 }
 
 html.avstv-active #links-backup a.active {
@@ -688,6 +713,11 @@ html.avstv-active #list-server {
   border-radius: 16px !important;
 }
 
+html.avstv-active #list-server input[type="text"],
+html.avstv-active #list-server input[type="search"] {
+  display: none !important;
+}
+
 html.avstv-active #list-server .schedule-enhanced {
   background: #131d30 !important;
   border: 1px solid #1f304d !important;
@@ -702,10 +732,15 @@ html.avstv-active #list-server .schedule-enhanced .highlight {
 }
 
 html.avstv-active #list-server h3.server-name {
+  display: block !important;
+  position: static !important;
+  clear: both !important;
   font-size: 20px !important;
   font-weight: 700 !important;
-  color: #94a3b8 !important;
-  margin: 0 0 14px 0 !important;
+  color: #cbd5e1 !important;
+  margin: 4px 0 16px 0 !important;
+  padding: 0 !important;
+  line-height: 1.3 !important;
 }
 
 html.avstv-active #list-server ul.list-episode {
@@ -714,34 +749,46 @@ html.avstv-active #list-server ul.list-episode {
   -webkit-flex-wrap: wrap !important;
   flex-wrap: wrap !important;
   list-style: none !important;
-  margin: 0 -8px !important;
+  margin: 0 -7px !important;
   padding: 0 !important;
   max-height: none !important;
   overflow: visible !important;
 }
 
 html.avstv-active #list-server ul.list-episode li.episode {
+  display: block !important;
+  position: static !important;
   width: 12.5% !important;
-  padding: 0 8px 14px 8px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 7px 14px 7px !important;
   margin: 0 !important;
   float: none !important;
 }
 
 html.avstv-active #list-server ul.list-episode li.episode a.episode-link {
   display: block !important;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
   width: 100% !important;
-  height: 58px !important;
-  line-height: 54px !important;
+  height: 54px !important;
+  min-height: 54px !important;
+  line-height: 50px !important;
   text-align: center !important;
-  font-size: 20px !important;
+  font-size: 19px !important;
   font-weight: 700 !important;
   background: #141e31 !important;
   color: #e2e8f0 !important;
   border: 2px solid #263552 !important;
   border-radius: 12px !important;
-  padding: 0 8px !important;
+  margin: 0 !important;
+  padding: 0 6px !important;
   text-decoration: none !important;
   box-shadow: none !important;
+  text-shadow: none !important;
   overflow: hidden !important;
   white-space: nowrap !important;
 }
@@ -760,8 +807,7 @@ html.avstv-cinema body {
   overflow: hidden !important;
 }
 
-html.avstv-cinema #avstv-topbar,
-html.avstv-cinema #avstv-hintbar {
+html.avstv-cinema #avstv-topbar {
   display: none !important;
 }
 
@@ -779,45 +825,6 @@ html.avstv-cinema #media-player-box {
   z-index: 99990 !important;
   background: #000000 !important;
 }
-
-/* Bottom Remote Shortcut Hint Bar */
-#avstv-hintbar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 44px;
-  z-index: 8900;
-  background: #0b101d;
-  border-top: 1px solid #1b253a;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: center;
-  justify-content: center;
-  font-size: 15px;
-  color: #94a3b8;
-}
-
-.avstv-hint-item {
-  margin: 0 16px;
-  white-space: nowrap;
-}
-
-.avstv-dot {
-  display: inline-block;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  margin-right: 7px;
-  vertical-align: middle;
-}
-
-.avstv-dot-red { background: #ef4444; }
-.avstv-dot-green { background: #22c55e; }
-.avstv-dot-yellow { background: #eab308; }
-.avstv-dot-blue { background: #3b82f6; }
 
 /* Non-blocking TV Toast */
 #avstv-toast {

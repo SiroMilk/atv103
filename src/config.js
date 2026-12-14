@@ -6,7 +6,7 @@
  */
 
 var AVS_CONFIG = {
-  version: '1.0.2',
+  version: '1.0.3',
 
   // Keyword tokens of script/iframe/image/link URLs to block from loading
   blockedUrlPatterns: [
@@ -92,6 +92,9 @@ var AVS_CONFIG = {
     '.social-button',
     '.announcement',
     '.notif-300',
+    '.watch-notice',
+    '.box-content.alerts',
+    '.alert.alert-info',
     '#loading'
   ],
 

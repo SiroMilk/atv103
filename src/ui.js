@@ -249,7 +249,7 @@ var AVS_UI = (function () {
     btnPrev.type = 'button';
     btnPrev.id = 'avstv-btn-prev';
     btnPrev.className = 'avstv-ctrl-btn avstv-focusable';
-    btnPrev.textContent = '\u23ee T\u1eadp tr\u01b0\u1edbc';
+    btnPrev.textContent = '\u00ab T\u1eadp tr\u01b0\u1edbc';
     btnPrev.addEventListener('click', function () {
       goToPrevEpisode();
     });
@@ -258,7 +258,7 @@ var AVS_UI = (function () {
     btnNext.type = 'button';
     btnNext.id = 'avstv-btn-next';
     btnNext.className = 'avstv-ctrl-btn avstv-focusable';
-    btnNext.textContent = 'T\u1eadp ti\u1ebfp \u23ed';
+    btnNext.textContent = 'T\u1eadp ti\u1ebfp \u00bb';
     btnNext.addEventListener('click', function () {
       goToNextEpisode();
     });
@@ -281,26 +281,18 @@ var AVS_UI = (function () {
     }
   }
 
-  function buildHintBar() {
-    if (!document.body || document.getElementById('avstv-hintbar')) return;
-
-    var isWatch = !!document.getElementById('media-player-box');
-    var bar = document.createElement('div');
-    bar.id = 'avstv-hintbar';
-
-    var html =
-      '<span class="avstv-hint-item"><span class="avstv-dot avstv-dot-red"></span>T\u00ecm ki\u1ebfm</span>';
-    if (isWatch) {
-      html +=
-        '<span class="avstv-hint-item"><span class="avstv-dot avstv-dot-green"></span>T\u1eadp ti\u1ebfp</span>' +
-        '<span class="avstv-hint-item"><span class="avstv-dot avstv-dot-yellow"></span>Ph\u00f3ng to</span>';
+  function hideDesktopEpisodeSearch() {
+    var input = document.getElementById('episode-search');
+    if (!input) return;
+    var wrap = input.parentNode;
+    if (wrap && wrap.id !== 'list-server' && wrap.tagName === 'DIV') {
+      // Hide immediate search box wrapper if it does not hold episode list items
+      if (!wrap.querySelector || !wrap.querySelector('ul.list-episode')) {
+        wrap.style.display = 'none';
+        return;
+      }
     }
-    html +=
-      '<span class="avstv-hint-item"><span class="avstv-dot avstv-dot-blue"></span>Trang ch\u1ee7</span>' +
-      '<span class="avstv-hint-item">OK: Ch\u1ecdn &nbsp;|&nbsp; Back: Quay l\u1ea1i</span>';
-
-    bar.innerHTML = html;
-    document.body.appendChild(bar);
+    input.style.display = 'none';
   }
 
   function initDom() {
@@ -308,7 +300,7 @@ var AVS_UI = (function () {
     buildTopBar();
     buildWatchControls();
     highlightActiveEpisode();
-    buildHintBar();
+    hideDesktopEpisodeSearch();
   }
 
   return {

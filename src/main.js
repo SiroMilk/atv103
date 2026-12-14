@@ -6,13 +6,19 @@
   // Prevent double injection across frames or reload hooks
   if (window.__AVS_TV_LOADED__) return;
 
-  // Only execute in the top-level AnimeVietsub window (never break cross-origin video iframes)
-  if (window.top !== window.self) return;
+  // Polyfills first (needed in both top window and cross-origin player iframes on Chromium 47/56)
+  AVS_PLAYER.installPolyfills();
+
+  // Inside child iframes: install DevTools anti-detection shield + remote media bridge only
+  if (window.top !== window.self) {
+    window.__AVS_TV_LOADED__ = true;
+    AVS_IFRAME_SHIELD.init();
+    return;
+  }
 
   window.__AVS_TV_LOADED__ = true;
 
-  // Phase 1: Polyfills + Document-start hooks (before site scripts & ads run)
-  AVS_PLAYER.installPolyfills();
+  // Phase 1: Document-start hooks (before site scripts & ads run)
   AVS_BLOCKER.initEarly();
   AVS_UI.markHtmlActive();
   AVS_UI.injectCss(AVS_TV_CSS);

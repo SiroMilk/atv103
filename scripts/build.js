@@ -11,6 +11,7 @@ var DIST = path.join(ROOT, 'dist');
 var JS_MODULES = [
   'config.js',
   'player.js',
+  'iframe-shield.js',
   'blocker.js',
   'spatial.js',
   'ui.js',

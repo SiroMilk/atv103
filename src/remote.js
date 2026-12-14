@@ -414,7 +414,7 @@ var AVS_REMOTE = (function () {
         AVS_UI.goToPrevEpisode();
         return;
       }
-      if (code === K.PLAY_PAUSE) { consumeKey(e); controlMedia('playpause'); return; }
+      if (code === K.PLAY_PAUSE || code === K.ENTER) { consumeKey(e); controlMedia('playpause'); return; }
       if (code === K.PLAY) { consumeKey(e); controlMedia('play'); return; }
       if (code === K.PAUSE) { consumeKey(e); controlMedia('pause'); return; }
       if (code === K.REWIND || code === K.LEFT) { consumeKey(e); controlMedia('rw'); return; }
@@ -477,6 +477,10 @@ var AVS_REMOTE = (function () {
   function init() {
     registerTizenKeys();
     window.addEventListener('keydown', onKeyDown, true);
+    window.addEventListener('message', function (e) {
+      if (!e || !e.data || e.data.type !== 'avstv_key' || !e.data.keyCode) return;
+      onKeyDown({ keyCode: e.data.keyCode });
+    }, false);
     document.addEventListener('mouseover', function (e) {
       var node = e.target;
       while (node && node !== document.body) {
