@@ -11,12 +11,13 @@
 
   window.__AVS_TV_LOADED__ = true;
 
-  // Phase 1: Document-start hooks (before site scripts & ads run)
+  // Phase 1: Polyfills + Document-start hooks (before site scripts & ads run)
+  AVS_PLAYER.installPolyfills();
   AVS_BLOCKER.initEarly();
   AVS_UI.markHtmlActive();
   AVS_UI.injectCss(AVS_TV_CSS);
 
-  // Phase 2: DOM Ready UI construction + Remote engine
+  // Phase 2: DOM Ready UI construction + Remote engine + Watch player fallback
   function onReady() {
     if (!document.body) {
       setTimeout(onReady, 50);
@@ -25,6 +26,7 @@
     AVS_UI.injectCss(AVS_TV_CSS);
     AVS_BLOCKER.initDom();
     AVS_UI.initDom();
+    AVS_PLAYER.initWatchPage();
     AVS_REMOTE.init();
   }
 
@@ -34,9 +36,10 @@
     onReady();
   }
 
-  // Re-ensure CSS & clean ads after full window load (handles late-injected popups)
+  // Re-ensure CSS, clean ads, and ensure watch player mounted after full window load
   window.addEventListener('load', function () {
     AVS_BLOCKER.scrubAds(document);
     AVS_UI.initDom();
+    AVS_PLAYER.ensurePlayerMounted();
   });
 })();

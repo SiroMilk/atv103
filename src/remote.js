@@ -13,6 +13,7 @@ var AVS_REMOTE = (function () {
     '#links-backup a',
     '#list-server ul.list-episode li.episode a.episode-link',
     'ul.MovieList > li.TPostMv > article.TPost > a',
+    'main section > a.viewall',
     '.wp-pagenavi a'
   ].join(', ');
 
@@ -27,6 +28,43 @@ var AVS_REMOTE = (function () {
         }
       }
     } catch (e) {}
+  }
+
+  function getScrollY() {
+    return window.pageYOffset ||
+      (document.scrollingElement && document.scrollingElement.scrollTop) ||
+      (document.documentElement && document.documentElement.scrollTop) ||
+      (document.body && document.body.scrollTop) || 0;
+  }
+
+  function getScrollX() {
+    return window.pageXOffset ||
+      (document.scrollingElement && document.scrollingElement.scrollLeft) ||
+      (document.documentElement && document.documentElement.scrollLeft) ||
+      (document.body && document.body.scrollLeft) || 0;
+  }
+
+  function setScrollY(y) {
+    var target = y < 0 ? 0 : Math.round(y);
+    try { window.scrollTo(0, target); } catch (e) {}
+    try {
+      if (document.scrollingElement) document.scrollingElement.scrollTop = target;
+    } catch (e) {}
+    try {
+      if (document.documentElement) document.documentElement.scrollTop = target;
+    } catch (e) {}
+    try {
+      if (document.body) document.body.scrollTop = target;
+    } catch (e) {}
+  }
+
+  function isInsideTopbar(el) {
+    var node = el;
+    while (node && node !== document) {
+      if (node.id === 'avstv-topbar') return true;
+      node = node.parentNode;
+    }
+    return false;
   }
 
   function isVisible(el) {
@@ -53,8 +91,18 @@ var AVS_REMOTE = (function () {
 
   function toAbsRect(el) {
     var r = el.getBoundingClientRect();
-    var sx = window.pageXOffset || document.documentElement.scrollLeft || 0;
-    var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (isInsideTopbar(el)) {
+      return {
+        left: r.left,
+        top: r.top,
+        right: r.right,
+        bottom: r.bottom,
+        width: r.width,
+        height: r.height
+      };
+    }
+    var sx = getScrollX();
+    var sy = getScrollY();
     return {
       left: r.left + sx,
       top: r.top + sy,
@@ -67,15 +115,38 @@ var AVS_REMOTE = (function () {
 
   function scrollIntoSafeView(el) {
     if (!el || !el.getBoundingClientRect) return;
-    var r = el.getBoundingClientRect();
-    var vh = window.innerHeight || document.documentElement.clientHeight || 720;
-    var topMargin = 110;
-    var bottomMargin = 90;
+    if (isInsideTopbar(el)) {
+      setScrollY(0);
+      return;
+    }
 
-    if (r.top < topMargin) {
-      window.scrollBy(0, r.top - topMargin - 40);
-    } else if (r.bottom > vh - bottomMargin) {
-      window.scrollBy(0, r.bottom - (vh - bottomMargin) + 40);
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 720;
+    var topMargin = 92;
+    var bottomMargin = 64;
+
+    if (r.top < topMargin || r.bottom > vh - bottomMargin) {
+      var curY = getScrollY();
+      var elAbsTop = r.top + curY;
+      var safeHeight = vh - topMargin - bottomMargin;
+      var targetY;
+
+      if (r.height < safeHeight) {
+        targetY = elAbsTop - topMargin - Math.round((safeHeight - r.height) / 2);
+      } else {
+        targetY = elAbsTop - topMargin - 12;
+      }
+      if (targetY < 0) targetY = 0;
+
+      setScrollY(targetY);
+
+      // Fallback for Tizen WebViews if window/body scrollTop did not move
+      var afterY = getScrollY();
+      if (Math.abs(afterY - curY) < 2 && Math.abs(targetY - curY) > 20) {
+        try {
+          el.scrollIntoView(r.top < topMargin);
+        } catch (e) {}
+      }
     }
   }
 
@@ -104,6 +175,8 @@ var AVS_REMOTE = (function () {
       if (box && box.className.indexOf('avstv-focused') === -1) {
         box.className += ' avstv-focused';
       }
+    } else if (el.focus && el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') {
+      try { el.focus(); } catch (e) {}
     }
     scrollIntoSafeView(el);
   }
@@ -114,7 +187,7 @@ var AVS_REMOTE = (function () {
     if (AVS_UI.isCinemaMode()) {
       AVS_UI.setCinemaMode(false);
     }
-    window.scrollTo(0, 0);
+    setScrollY(0);
     setFocus(input);
     try { input.focus(); } catch (e) {}
   }
@@ -158,6 +231,15 @@ var AVS_REMOTE = (function () {
     var nextIdx = AVS_SPATIAL.findNextIndex(curRect, rects, direction);
     if (nextIdx !== -1) {
       setFocus(filtered[nextIdx]);
+      return;
+    }
+
+    // Edge scroll fallback so pressing Down/Up at the edge still reveals remaining page content
+    var vh = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 720;
+    if (direction === 'down') {
+      setScrollY(getScrollY() + Math.round(vh * 0.5));
+    } else if (direction === 'up') {
+      setScrollY(Math.max(0, getScrollY() - Math.round(vh * 0.5)));
     }
   }
 
@@ -185,7 +267,14 @@ var AVS_REMOTE = (function () {
     var tag = (currentEl.tagName || '').toUpperCase();
     if (tag === 'A') {
       var href = currentEl.getAttribute('href');
-      if (href && href !== '#' && href.indexOf('javascript:') !== 0 && !currentEl.getAttribute('data-play')) {
+      var isBackupBtn = currentEl.parentNode && currentEl.parentNode.id === 'links-backup';
+      if (
+        href &&
+        href !== '#' &&
+        href.indexOf('javascript:') !== 0 &&
+        !isBackupBtn &&
+        (!currentEl.getAttribute('data-play') || typeof window.AnimeVsub !== 'function')
+      ) {
         window.location.href = currentEl.href;
         return;
       }
@@ -242,7 +331,6 @@ var AVS_REMOTE = (function () {
       } catch (e) {}
     }
 
-    // Fallback: best-effort postMessage to embedded iframe player
     var iframe = document.querySelector('#media-player iframe');
     if (iframe && iframe.contentWindow) {
       try {
@@ -269,21 +357,40 @@ var AVS_REMOTE = (function () {
     }
   }
 
+  function consumeKey(e) {
+    if (e.preventDefault) e.preventDefault();
+    if (e.stopPropagation) e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+  }
+
+  function resolveKeyCode(e) {
+    var code = e.keyCode || e.which || 0;
+    if (code) return code;
+    var k = e.key || '';
+    var K = AVS_CONFIG.keys;
+    if (k === 'ArrowLeft' || k === 'Left') return K.LEFT;
+    if (k === 'ArrowUp' || k === 'Up') return K.UP;
+    if (k === 'ArrowRight' || k === 'Right') return K.RIGHT;
+    if (k === 'ArrowDown' || k === 'Down') return K.DOWN;
+    if (k === 'Enter') return K.ENTER;
+    if (k === 'Escape' || k === 'XF86Back' || k === 'GoBack') return K.BACK_TIZEN;
+    return 0;
+  }
+
   function onKeyDown(e) {
-    var code = e.keyCode || e.which;
+    var code = resolveKeyCode(e);
     var K = AVS_CONFIG.keys;
     var active = document.activeElement;
     var inInput = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
 
-    // Allow normal typing inside search box except Down / Escape / Tizen Back
     if (inInput) {
       if (code === K.BACK_TIZEN || code === K.BACK_ESC) {
-        e.preventDefault();
+        consumeKey(e);
         active.blur();
         return;
       }
       if (code === K.DOWN) {
-        e.preventDefault();
+        consumeKey(e);
         active.blur();
         move('down');
         return;
@@ -291,74 +398,73 @@ var AVS_REMOTE = (function () {
       return;
     }
 
-    // Inside Cinema mode, only Back, Yellow, Green, Media keys, and Channel keys act
     if (AVS_UI.isCinemaMode()) {
       if (code === K.BACK_TIZEN || code === K.BACK_ESC || code === K.BACK_BS || code === K.YELLOW) {
-        e.preventDefault();
+        consumeKey(e);
         AVS_UI.setCinemaMode(false);
         return;
       }
       if (code === K.GREEN || code === K.CH_UP) {
-        e.preventDefault();
+        consumeKey(e);
         AVS_UI.goToNextEpisode();
         return;
       }
       if (code === K.CH_DOWN) {
-        e.preventDefault();
+        consumeKey(e);
         AVS_UI.goToPrevEpisode();
         return;
       }
-      if (code === K.PLAY_PAUSE) { e.preventDefault(); controlMedia('playpause'); return; }
-      if (code === K.PLAY) { e.preventDefault(); controlMedia('play'); return; }
-      if (code === K.PAUSE) { e.preventDefault(); controlMedia('pause'); return; }
-      if (code === K.REWIND || code === K.LEFT) { e.preventDefault(); controlMedia('rw'); return; }
-      if (code === K.FAST_FORWARD || code === K.RIGHT) { e.preventDefault(); controlMedia('ff'); return; }
+      if (code === K.PLAY_PAUSE) { consumeKey(e); controlMedia('playpause'); return; }
+      if (code === K.PLAY) { consumeKey(e); controlMedia('play'); return; }
+      if (code === K.PAUSE) { consumeKey(e); controlMedia('pause'); return; }
+      if (code === K.REWIND || code === K.LEFT) { consumeKey(e); controlMedia('rw'); return; }
+      if (code === K.FAST_FORWARD || code === K.RIGHT) { consumeKey(e); controlMedia('ff'); return; }
       return;
     }
 
-    if (code === K.LEFT) { e.preventDefault(); move('left'); return; }
-    if (code === K.RIGHT) { e.preventDefault(); move('right'); return; }
-    if (code === K.UP) { e.preventDefault(); move('up'); return; }
-    if (code === K.DOWN) { e.preventDefault(); move('down'); return; }
-    if (code === K.ENTER) { e.preventDefault(); activateCurrent(); return; }
+    if (code === K.LEFT) { consumeKey(e); move('left'); return; }
+    if (code === K.RIGHT) { consumeKey(e); move('right'); return; }
+    if (code === K.UP) { consumeKey(e); move('up'); return; }
+    if (code === K.DOWN) { consumeKey(e); move('down'); return; }
+    if (code === K.ENTER) { consumeKey(e); activateCurrent(); return; }
 
     if (code === K.BACK_TIZEN || code === K.BACK_ESC || code === K.BACK_BS) {
-      e.preventDefault();
+      consumeKey(e);
       handleBack();
       return;
     }
 
     if (code === K.RED) {
-      e.preventDefault();
+      consumeKey(e);
       focusSearchInput();
       return;
     }
     if (code === K.GREEN || code === K.CH_UP) {
-      e.preventDefault();
+      consumeKey(e);
       AVS_UI.goToNextEpisode();
       return;
     }
     if (code === K.CH_DOWN) {
-      e.preventDefault();
+      consumeKey(e);
       AVS_UI.goToPrevEpisode();
       return;
     }
     if (code === K.YELLOW) {
-      e.preventDefault();
+      consumeKey(e);
       AVS_UI.toggleCinemaMode();
       return;
     }
     if (code === K.BLUE) {
-      e.preventDefault();
+      consumeKey(e);
       window.location.href = '/';
       return;
     }
 
-    if (code === K.PLAY_PAUSE) { e.preventDefault(); controlMedia('playpause'); return; }
-    if (code === K.PLAY) { e.preventDefault(); controlMedia('play'); return; }
-    if (code === K.PAUSE) { e.preventDefault(); controlMedia('pause'); return; }
-    if (code === K.REWIND) { e.preventDefault(); controlMedia('rw'); return; }
-    if (code === K.FAST_FORWARD) { e.preventDefault(); controlMedia('ff'); return; }
+    if (code === K.PLAY_PAUSE) { consumeKey(e); controlMedia('playpause'); return; }
+    if (code === K.PLAY) { consumeKey(e); controlMedia('play'); return; }
+    if (code === K.PAUSE) { consumeKey(e); controlMedia('pause'); return; }
+    if (code === K.REWIND) { consumeKey(e); controlMedia('rw'); return; }
+    if (code === K.FAST_FORWARD) { consumeKey(e); controlMedia('ff'); return; }
   }
 
   function matchesSelector(el, selector) {
@@ -370,8 +476,7 @@ var AVS_REMOTE = (function () {
 
   function init() {
     registerTizenKeys();
-    document.addEventListener('keydown', onKeyDown, true);
-    // Sync focus if user clicks with magic remote pointer or mouse
+    window.addEventListener('keydown', onKeyDown, true);
     document.addEventListener('mouseover', function (e) {
       var node = e.target;
       while (node && node !== document.body) {

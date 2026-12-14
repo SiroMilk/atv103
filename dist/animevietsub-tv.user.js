@@ -11,7 +11,7 @@
 /* AnimeVietsub TV for TizenBrew (Tizen 3.0/4.0 ES5 Bundle) */
 (function () {
   "use strict";
-  var AVS_TV_CSS = "[id^=\"_preload-ads\"],.popup-icon-close,#pc-catfixx,.pc-catfixx,.pc_catfix_adv,#hide_catfix,#mobile-catfixx,#mobile-catfish-top,#hide_catfish,#invideo_wrapper,#close-and-play,.Adv,.Ads,.ad-center-header,.ad-center-980,.header-ads-pc,.header-ads-mobile,.ads_player,.bellow_ads_player,.below-player,.below-playerm,.ads-300,.ads-banner,.ads-textlink,.ballon-ck,#float_content_left,#float_content_right,#kwybox12,#kwybpkrw,#kwvim5do,#__clb-1832980,.__clb-1988212,#__clb-1832983,.modern-anime-container,aside.widget-area,#activity-home,#comments,.avs-comment-section,#recentCommentsSection,footer.Footer,.MovieListTopCn,.MovieListSldCn,.TPMvCn,.social-button,#loading,header.Header.MnBrCn{display:none !important;visibility:hidden !important;height:0 !important;overflow:hidden !important}html.avstv-active,html.avstv-active body{background:#090d16 !important;background-color:#090d16 !important;color:#f1f5f9 !important;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif !important;font-size:18px !important;line-height:1.45 !important;margin:0 !important;padding:0 !important;overflow-x:hidden !important}html.avstv-active *{box-sizing:border-box !important}html.avstv-active #Tp-Wp,html.avstv-active .Body.Container,html.avstv-active .TpRwCont,html.avstv-active .TpRwCont > main{width:100% !important;max-width:100% !important;margin:0 !important;padding:0 !important;float:none !important;background:transparent !important;border:none !important;box-shadow:none !important}html.avstv-active .Body.Container{max-width:1760px !important;width:94% !important;margin:0 auto !important;padding:102px 0 96px 0 !important}#avstv-topbar{position:fixed;top:0;left:0;right:0;height:82px;z-index:9000;background-color:#0b101d;border-bottom:1px solid #1b253a;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:0 3.2%}.avstv-brand{font-size:30px;font-weight:800;letter-spacing:-0.5px;color:#ffffff;text-decoration:none;white-space:nowrap;margin-right:36px}.avstv-brand span{color:#00e5ff;text-shadow:0 0 18px rgba(0,229,255,0.55)}.avstv-nav-links{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex:1 1 auto;flex:1 1 auto}.avstv-nav-item{display:inline-block;color:#cbd5e1 !important;text-decoration:none !important;font-size:21px;font-weight:600;padding:10px 20px;margin-right:12px;border-radius:10px;border:2px solid transparent;background:transparent;cursor:pointer;white-space:nowrap}.avstv-nav-item.avstv-nav-current{color:#00e5ff !important}.avstv-search-box{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;background:#131c2e;border:2px solid #24334d;border-radius:999px;padding:0 18px;height:48px;width:340px}#avstv-search-input{width:100%;height:42px;background:transparent !important;border:none !important;outline:none !important;color:#f8fafc !important;font-size:18px !important;padding:0 8px !important;margin:0 !important}#avstv-search-input::-webkit-input-placeholder{color:#64748b}.avstv-focused,html.avstv-active a.avstv-focused,html.avstv-active button.avstv-focused,html.avstv-active div.avstv-focused,html.avstv-active input.avstv-focused{outline:none !important;border-color:#00e5ff !important;box-shadow:0 0 0 3px #00e5ff,0 0 24px rgba(0,229,255,0.55) !important;z-index:50 !important;position:relative !important}.avstv-nav-item.avstv-focused{background-color:#0d2b3e !important;color:#ffffff !important}.avstv-search-box.avstv-focused{border-color:#00e5ff !important;box-shadow:0 0 0 3px #00e5ff,0 0 20px rgba(0,229,255,0.45) !important}html.avstv-active main section{margin:0 0 42px 0 !important;padding:0 !important;background:transparent !important;border:none !important}html.avstv-active main section > .Top{display:-webkit-flex !important;display:flex !important;-webkit-flex-wrap:wrap !important;flex-wrap:wrap !important;-webkit-align-items:center !important;align-items:center !important;margin:0 0 22px 0 !important;padding:0 !important;background:transparent !important;border:none !important}html.avstv-active main section > .Top h1,html.avstv-active main section > .Top h2{font-size:30px !important;font-weight:800 !important;color:#ffffff !important;margin:0 24px 8px 0 !important;padding:0 !important;text-transform:none !important;background:transparent !important}html.avstv-active main section > .Top h1 i,html.avstv-active main section > .Top h2 i{color:#00e5ff !important;margin-left:8px}html.avstv-active main section > .Top a.STPb{display:inline-block !important;font-size:17px !important;font-weight:600 !important;color:#94a3b8 !important;background:#131c2e !important;border:2px solid #22304a !important;border-radius:999px !important;padding:7px 18px !important;margin:0 10px 8px 0 !important;text-decoration:none !important}html.avstv-active main section > .Top a.STPb.Current{background:#082f49 !important;border-color:#00e5ff !important;color:#00e5ff !important}html.avstv-active ul.MovieList{display:-webkit-flex !important;display:flex !important;-webkit-flex-wrap:wrap !important;flex-wrap:wrap !important;list-style:none !important;margin:0 -10px !important;padding:0 !important}html.avstv-active ul.MovieList > li.TPostMv{width:20% !important;max-width:20% !important;padding:0 10px 26px 10px !important;margin:0 !important;float:none !important;display:block !important}html.avstv-active ul.MovieList > li.TPostMv > article.TPost{background:transparent !important;margin:0 !important;padding:0 !important;border:none !important}html.avstv-active ul.MovieList > li.TPostMv > article.TPost > a{display:block !important;background:#111827 !important;border-radius:14px !important;overflow:hidden !important;border:3px solid #1c283d !important;text-decoration:none !important;-webkit-transition:-webkit-transform 0.14s ease,border-color 0.14s ease;transition:transform 0.14s ease,border-color 0.14s ease}html.avstv-active ul.MovieList > li.TPostMv > article.TPost > a.avstv-focused{-webkit-transform:scale(1.05) !important;transform:scale(1.05) !important;background:#162238 !important}html.avstv-active ul.MovieList > li.TPostMv .Image{position:relative !important;width:100% !important;padding-top:145% !important;margin:0 !important;overflow:hidden !important;background:#0d1524 !important}html.avstv-active ul.MovieList > li.TPostMv .Image figure{position:absolute !important;top:0 !important;left:0 !important;width:100% !important;height:100% !important;margin:0 !important;padding:0 !important}html.avstv-active ul.MovieList > li.TPostMv .Image figure:before,html.avstv-active ul.MovieList > li.TPostMv .Image figure:after{display:none !important}html.avstv-active ul.MovieList > li.TPostMv .Image img{position:absolute !important;top:0 !important;left:0 !important;width:100% !important;height:100% !important;object-fit:cover !important;border-radius:0 !important}html.avstv-active ul.MovieList > li.TPostMv .mli-eps{position:absolute !important;top:10px !important;right:10px !important;left:auto !important;bottom:auto !important;width:auto !important;height:auto !important;border-radius:8px !important;background:#00d8ff !important;color:#04131f !important;font-size:14px !important;font-weight:800 !important;line-height:1.2 !important;padding:5px 10px !important;text-transform:uppercase !important;box-shadow:0 4px 12px rgba(0,0,0,0.45) !important}html.avstv-active ul.MovieList > li.TPostMv .mli-eps i{font-style:normal !important;font-size:14px !important;display:inline !important;margin-left:4px !important;color:#04131f !important}html.avstv-active ul.MovieList > li.TPostMv .anime-extras{position:absolute !important;top:10px !important;left:10px !important;background:rgba(9,13,22,0.85) !important;color:#fbbf24 !important;border-radius:8px !important;padding:4px 8px !important;font-size:14px !important;font-weight:700 !important}html.avstv-active ul.MovieList > li.TPostMv h2.Title{font-size:18px !important;font-weight:700 !important;color:#f8fafc !important;line-height:1.32 !important;height:48px !important;overflow:hidden !important;margin:12px 12px 4px 12px !important;padding:0 !important;text-align:left !important}html.avstv-active ul.MovieList > li.TPostMv span.Year{display:block !important;font-size:14px !important;color:#94a3b8 !important;margin:0 12px 12px 12px !important;text-align:left !important}html.avstv-active .wp-pagenavi{display:-webkit-flex !important;display:flex !important;-webkit-flex-wrap:wrap !important;flex-wrap:wrap !important;-webkit-justify-content:center !important;justify-content:center !important;margin:24px 0 10px 0 !important}html.avstv-active .wp-pagenavi a,html.avstv-active .wp-pagenavi span{display:inline-block !important;min-width:52px !important;height:48px !important;line-height:44px !important;text-align:center !important;font-size:18px !important;font-weight:700 !important;background:#131c2e !important;color:#e2e8f0 !important;border:2px solid #24334d !important;border-radius:10px !important;margin:0 6px 10px 6px !important;padding:0 16px !important;text-decoration:none !important}html.avstv-active .wp-pagenavi span.current{background:#082f49 !important;border-color:#00e5ff !important;color:#00e5ff !important}html.avstv-active article.TPost.Single{position:relative !important;background:#111827 !important;border:1px solid #1f2d45 !important;border-radius:18px !important;padding:32px !important;margin:0 0 32px 0 !important;overflow:hidden !important}html.avstv-active article.TPost.Single .TPostBg{opacity:0.14 !important}html.avstv-active article.TPost.Single header{position:relative !important;z-index:2 !important;padding-left:240px !important;min-height:310px !important}html.avstv-active article.TPost.Single header .Image{position:absolute !important;top:0 !important;left:0 !important;width:210px !important}html.avstv-active article.TPost.Single header .Image img{width:210px !important;height:300px !important;object-fit:cover !important;border-radius:12px !important;border:2px solid #25344f !important}html.avstv-active article.TPost.Single header h1.Title{font-size:36px !important;font-weight:800 !important;color:#ffffff !important;margin:0 0 6px 0 !important}html.avstv-active article.TPost.Single header h2.SubTitle{font-size:20px !important;color:#94a3b8 !important;margin:0 0 18px 0 !important}html.avstv-active article.TPost.Single header .Description{font-size:19px !important;line-height:1.55 !important;color:#cbd5e1 !important;max-height:150px !important;overflow:hidden !important;margin-bottom:20px !important}html.avstv-active article.TPost.Single a.watch_button_more{display:inline-block !important;position:static !important;margin-top:14px !important;width:210px !important;height:56px !important;line-height:52px !important;text-align:center !important;font-size:22px !important;font-weight:800 !important;background:#00d8ff !important;color:#04131f !important;border:3px solid #00e5ff !important;border-radius:12px !important;text-decoration:none !important;text-transform:uppercase !important}html.avstv-active article.TPost.Single a.watch_button_more.avstv-focused{background:#ffffff !important;color:#04131f !important;-webkit-transform:scale(1.06) !important;transform:scale(1.06) !important}html.avstv-active .MovieInfo.TPost.Single{background:#111827 !important;border:1px solid #1f2d45 !important;border-radius:16px !important;padding:24px !important;margin-bottom:30px !important}html.avstv-active #watch-block{background:transparent !important;margin:0 0 28px 0 !important;padding:0 !important}html.avstv-active #media-player-box{position:relative !important;width:100% !important;max-width:1240px !important;height:0 !important;padding-top:56.25% !important;margin:0 auto 20px auto !important;background:#000000 !important;border:2px solid #233350 !important;border-radius:16px !important;overflow:hidden !important;box-shadow:0 18px 46px rgba(0,0,0,0.65) !important}html.avstv-active #media-player-box > #media-player{position:absolute !important;top:0 !important;left:0 !important;width:100% !important;height:100% !important}html.avstv-active #media-player iframe,html.avstv-active #media-player video{width:100% !important;height:100% !important;border:0 !important}html.avstv-active #watch-block .MovieTabNav.ControlPlayer{display:none !important}#avstv-watch-controls{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:center;justify-content:center;-webkit-align-items:center;align-items:center;max-width:1240px;margin:0 auto 22px auto}.avstv-ctrl-btn{display:inline-block;background:#162033;color:#f1f5f9 !important;border:2px solid #2a3a57;border-radius:999px;font-size:19px;font-weight:700;padding:12px 26px;margin:0 8px 10px 8px;cursor:pointer;text-decoration:none !important}.avstv-ctrl-btn.avstv-focused{background:#082f49 !important;color:#ffffff !important}html.avstv-active #links-backup{display:-webkit-flex !important;display:flex !important;-webkit-flex-wrap:wrap !important;flex-wrap:wrap !important;-webkit-justify-content:center !important;justify-content:center !important;margin:0 auto 20px auto !important;max-width:1240px !important}html.avstv-active #links-backup a{display:inline-block !important;background:#131c2e !important;color:#cbd5e1 !important;border:2px solid #263552 !important;border-radius:10px !important;padding:9px 18px !important;margin:4px 6px !important;font-size:17px !important;font-weight:700 !important;text-decoration:none !important}html.avstv-active #links-backup a.active{background:#082f49 !important;border-color:#00e5ff !important;color:#00e5ff !important}html.avstv-active #list-server{max-width:1240px !important;margin:0 auto 32px auto !important;padding:22px 24px !important;background:#0f1624 !important;border:1px solid #1e2c44 !important;border-radius:16px !important}html.avstv-active #list-server .schedule-enhanced{background:#131d30 !important;border:1px solid #1f304d !important;border-radius:12px !important;padding:12px 18px !important;margin-bottom:18px !important;color:#cbd5e1 !important}html.avstv-active #list-server .schedule-enhanced .highlight{color:#00e5ff !important}html.avstv-active #list-server h3.server-name{font-size:20px !important;font-weight:700 !important;color:#94a3b8 !important;margin:0 0 14px 0 !important}html.avstv-active #list-server ul.list-episode{display:-webkit-flex !important;display:flex !important;-webkit-flex-wrap:wrap !important;flex-wrap:wrap !important;list-style:none !important;margin:0 -8px !important;padding:0 !important;max-height:none !important;overflow:visible !important}html.avstv-active #list-server ul.list-episode li.episode{width:12.5% !important;padding:0 8px 14px 8px !important;margin:0 !important;float:none !important}html.avstv-active #list-server ul.list-episode li.episode a.episode-link{display:block !important;width:100% !important;height:58px !important;line-height:54px !important;text-align:center !important;font-size:20px !important;font-weight:700 !important;background:#141e31 !important;color:#e2e8f0 !important;border:2px solid #263552 !important;border-radius:12px !important;padding:0 8px !important;text-decoration:none !important;box-shadow:none !important;overflow:hidden !important;white-space:nowrap !important}html.avstv-active #list-server ul.list-episode li.episode a.episode-link.active,html.avstv-active #list-server ul.list-episode li.episode.active a.episode-link{background:#082f49 !important;border-color:#00e5ff !important;color:#ffffff !important;box-shadow:0 0 16px rgba(0,229,255,0.35) !important}html.avstv-cinema,html.avstv-cinema body{overflow:hidden !important}html.avstv-cinema #avstv-topbar,html.avstv-cinema #avstv-hintbar{display:none !important}html.avstv-cinema #media-player-box{position:fixed !important;top:0 !important;left:0 !important;width:100vw !important;height:100vh !important;max-width:none !important;padding-top:0 !important;margin:0 !important;border:none !important;border-radius:0 !important;z-index:99990 !important;background:#000000 !important}#avstv-hintbar{position:fixed;left:0;right:0;bottom:0;height:44px;z-index:8900;background:#0b101d;border-top:1px solid #1b253a;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:15px;color:#94a3b8}.avstv-hint-item{margin:0 16px;white-space:nowrap}.avstv-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:middle}.avstv-dot-red{background:#ef4444}.avstv-dot-green{background:#22c55e}.avstv-dot-yellow{background:#eab308}.avstv-dot-blue{background:#3b82f6}#avstv-toast{position:fixed;top:102px;right:3.2%;z-index:99995;background:#0f1d33;color:#f8fafc;border:2px solid #00e5ff;border-radius:12px;padding:12px 22px;font-size:18px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,0.6);display:none}";
+  var AVS_TV_CSS = "[id^=\"_preload-ads\"],.popup-icon-close,#pc-catfixx,.pc-catfixx,.pc_catfix_adv,#hide_catfix,#mobile-catfixx,#mobile-catfish-top,#hide_catfish,#invideo_wrapper,#close-and-play,.Adv,.Ads,.ad-center-header,.ad-center-980,.header-ads-pc,.header-ads-mobile,.ads_player,.bellow_ads_player,.below-player,.below-playerm,.ads-300,.ads-banner,.ads-textlink,.ballon-ck,#float_content_left,#float_content_right,#kwybox12,#kwybpkrw,#kwvim5do,#__clb-1832980,.__clb-1988212,#__clb-1832983,.modern-anime-container,aside.widget-area,#activity-home,#comments,.avs-comment-section,#recentCommentsSection,footer.Footer,.MovieListTopCn,.MovieListSldCn,.TPMvCn,.social-button,.announcement,.notif-300,#loading,header.Header.MnBrCn{display:none !important;visibility:hidden !important;height:0 !important;overflow:hidden !important}html.avstv-active{background:#090d16 !important;background-color:#090d16 !important;height:auto !important;min-height:100% !important;overflow-x:hidden !important;overflow-y:auto !important;margin:0 !important;padding:0 !important}html.avstv-active body{background:#090d16 !important;background-color:#090d16 !important;color:#f1f5f9 !important;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif !important;font-size:18px !important;line-height:1.45 !important;margin:0 !important;padding:0 !important;height:auto !important;min-height:100% !important;overflow:visible !important;position:static !important}html.avstv-active *{box-sizing:border-box !important}html.avstv-active #Tp-Wp,html.avstv-active .Body.Container,html.avstv-active .Content,html.avstv-active .TpRwCont,html.avstv-active .TpRwCont > main{width:100% !important;max-width:100% !important;height:auto !important;overflow:visible !important;margin:0 !important;padding:0 !important;float:none !important;background:transparent !important;border:none !important;box-shadow:none !important}html.avstv-active .Body.Container{max-width:1720px !important;width:91% !important;margin:0 auto !important;padding:90px 0 84px 0 !important}#avstv-topbar{position:fixed;top:0;left:0;right:0;height:74px;z-index:9000;background-color:#0b101d;border-bottom:1px solid #1b253a;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:0 4.5%}.avstv-brand{font-size:30px;font-weight:800;letter-spacing:-0.5px;color:#ffffff;text-decoration:none;white-space:nowrap;margin-right:36px}.avstv-brand span{color:#00e5ff;text-shadow:0 0 18px rgba(0,229,255,0.55)}.avstv-nav-links{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex:1 1 auto;flex:1 1 auto}.avstv-nav-item{display:inline-block;color:#cbd5e1 !important;text-decoration:none !important;font-size:21px;font-weight:600;padding:10px 20px;margin-right:12px;border-radius:10px;border:2px solid transparent;background:transparent;cursor:pointer;white-space:nowrap}.avstv-nav-item.avstv-nav-current{color:#00e5ff !important}.avstv-search-box{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;background:#131c2e;border:2px solid #24334d;border-radius:999px;padding:0 18px;height:48px;width:340px}#avstv-search-input{width:100%;height:42px;background:transparent !important;border:none !important;outline:none !important;color:#f8fafc !important;font-size:18px !important;padding:0 8px !important;margin:0 !important}#avstv-search-input::-webkit-input-placeholder{color:#64748b}.avstv-focused,html.avstv-active a.avstv-focused,html.avstv-active button.avstv-focused,html.avstv-active div.avstv-focused,html.avstv-active input.avstv-focused{outline:none !important;border-color:#00e5ff !important;box-shadow:0 0 0 3px #00e5ff,0 0 24px rgba(0,229,255,0.55) !important;z-index:50 !important;position:relative !important}.avstv-nav-item.avstv-focused{background-color:#0d2b3e !important;color:#ffffff !important}.avstv-search-box.avstv-focused{border-color:#00e5ff !important;box-shadow:0 0 0 3px #00e5ff,0 0 20px rgba(0,229,255,0.45) !important}html.avstv-active main section{margin:0 0 42px 0 !important;padding:0 !important;background:transparent !important;border:none !important}html.avstv-active main section > .Top{display:-webkit-flex !important;display:flex !important;-webkit-flex-wrap:wrap !important;flex-wrap:wrap !important;-webkit-align-items:center !important;align-items:center !important;margin:0 0 22px 0 !important;padding:0 !important;background:transparent !important;border:none !important}html.avstv-active main section > .Top h1,html.avstv-active main section > .Top h2{font-size:30px !important;font-weight:800 !important;color:#ffffff !important;margin:0 24px 8px 0 !important;padding:0 !important;text-transform:none !important;background:transparent !important}html.avstv-active main section > .Top h1 i,html.avstv-active main section > .Top h2 i{color:#00e5ff !important;margin-left:8px}html.avstv-active main section > .Top a.STPb{display:inline-block !important;font-size:17px !important;font-weight:600 !important;color:#94a3b8 !important;background:#131c2e !important;border:2px solid #22304a !important;border-radius:999px !important;padding:7px 18px !important;margin:0 10px 8px 0 !important;text-decoration:none !important}html.avstv-active main section > .Top a.STPb.Current{background:#082f49 !important;border-color:#00e5ff !important;color:#00e5ff !important}html.avstv-active ul.MovieList{display:-webkit-flex !important;display:flex !important;-webkit-flex-wrap:wrap !important;flex-wrap:wrap !important;list-style:none !important;margin:0 -10px !important;padding:0 !important}html.avstv-active ul.MovieList > li.TPostMv{width:20% !important;max-width:20% !important;padding:0 10px 26px 10px !important;margin:0 !important;float:none !important;display:block !important}html.avstv-active ul.MovieList > li.TPostMv > article.TPost{background:transparent !important;margin:0 !important;padding:0 !important;border:none !important}html.avstv-active ul.MovieList > li.TPostMv > article.TPost > a{display:block !important;background:#111827 !important;border-radius:14px !important;overflow:hidden !important;border:3px solid #1c283d !important;text-decoration:none !important;-webkit-transition:-webkit-transform 0.14s ease,border-color 0.14s ease;transition:transform 0.14s ease,border-color 0.14s ease}html.avstv-active ul.MovieList > li.TPostMv > article.TPost > a.avstv-focused{-webkit-transform:scale(1.05) !important;transform:scale(1.05) !important;background:#162238 !important}html.avstv-active ul.MovieList > li.TPostMv .Image{position:relative !important;width:100% !important;padding-top:145% !important;margin:0 !important;overflow:hidden !important;background:#0d1524 !important}html.avstv-active ul.MovieList > li.TPostMv .Image figure{position:absolute !important;top:0 !important;left:0 !important;width:100% !important;height:100% !important;margin:0 !important;padding:0 !important}html.avstv-active ul.MovieList > li.TPostMv .Image figure:before,html.avstv-active ul.MovieList > li.TPostMv .Image figure:after{display:none !important}html.avstv-active ul.MovieList > li.TPostMv .Image img{position:absolute !important;top:0 !important;left:0 !important;width:100% !important;height:100% !important;object-fit:cover !important;border-radius:0 !important}html.avstv-active ul.MovieList > li.TPostMv .mli-eps{position:absolute !important;top:10px !important;right:10px !important;left:auto !important;bottom:auto !important;width:auto !important;height:auto !important;border-radius:8px !important;background:#00d8ff !important;color:#04131f !important;font-size:14px !important;font-weight:800 !important;line-height:1.2 !important;padding:5px 10px !important;text-transform:uppercase !important;box-shadow:0 4px 12px rgba(0,0,0,0.45) !important}html.avstv-active ul.MovieList > li.TPostMv .mli-eps i{font-style:normal !important;font-size:14px !important;display:inline !important;margin-left:4px !important;color:#04131f !important}html.avstv-active ul.MovieList > li.TPostMv .anime-extras{position:absolute !important;top:10px !important;left:10px !important;background:rgba(9,13,22,0.85) !important;color:#fbbf24 !important;border-radius:8px !important;padding:4px 8px !important;font-size:14px !important;font-weight:700 !important}html.avstv-active ul.MovieList > li.TPostMv h2.Title{font-size:18px !important;font-weight:700 !important;color:#f8fafc !important;line-height:1.32 !important;height:48px !important;overflow:hidden !important;margin:12px 12px 4px 12px !important;padding:0 !important;text-align:left !important}html.avstv-active ul.MovieList > li.TPostMv span.Year{display:block !important;font-size:14px !important;color:#94a3b8 !important;margin:0 12px 12px 12px !important;text-align:left !important}html.avstv-active main section > a.viewall{display:inline-block !important;margin:4px 0 12px 0 !important;padding:11px 28px !important;font-size:18px !important;font-weight:700 !important;color:#e2e8f0 !important;background:#131c2e !important;border:2px solid #263552 !important;border-radius:999px !important;text-decoration:none !important}html.avstv-active main section > a.viewall.avstv-focused{background:#082f49 !important;color:#ffffff !important}html.avstv-active .wp-pagenavi{display:-webkit-flex !important;display:flex !important;-webkit-flex-wrap:wrap !important;flex-wrap:wrap !important;-webkit-justify-content:center !important;justify-content:center !important;margin:24px 0 10px 0 !important}html.avstv-active .wp-pagenavi a,html.avstv-active .wp-pagenavi span{display:inline-block !important;min-width:52px !important;height:48px !important;line-height:44px !important;text-align:center !important;font-size:18px !important;font-weight:700 !important;background:#131c2e !important;color:#e2e8f0 !important;border:2px solid #24334d !important;border-radius:10px !important;margin:0 6px 10px 6px !important;padding:0 16px !important;text-decoration:none !important}html.avstv-active .wp-pagenavi span.current{background:#082f49 !important;border-color:#00e5ff !important;color:#00e5ff !important}html.avstv-active article.TPost.Single{position:relative !important;background:#111827 !important;border:1px solid #1f2d45 !important;border-radius:18px !important;padding:32px !important;margin:0 0 32px 0 !important;overflow:hidden !important}html.avstv-active article.TPost.Single .TPostBg{opacity:0.14 !important}html.avstv-active article.TPost.Single header{position:relative !important;z-index:2 !important;padding-left:240px !important;min-height:310px !important}html.avstv-active article.TPost.Single header .Image{position:absolute !important;top:0 !important;left:0 !important;width:210px !important}html.avstv-active article.TPost.Single header .Image img{width:210px !important;height:300px !important;object-fit:cover !important;border-radius:12px !important;border:2px solid #25344f !important}html.avstv-active article.TPost.Single header h1.Title{font-size:36px !important;font-weight:800 !important;color:#ffffff !important;margin:0 0 6px 0 !important}html.avstv-active article.TPost.Single header h2.SubTitle{font-size:20px !important;color:#94a3b8 !important;margin:0 0 18px 0 !important}html.avstv-active article.TPost.Single header .Description{font-size:19px !important;line-height:1.55 !important;color:#cbd5e1 !important;max-height:150px !important;overflow:hidden !important;margin-bottom:20px !important}html.avstv-active article.TPost.Single a.watch_button_more{display:inline-block !important;position:static !important;margin-top:14px !important;width:210px !important;height:56px !important;line-height:52px !important;text-align:center !important;font-size:22px !important;font-weight:800 !important;background:#00d8ff !important;color:#04131f !important;border:3px solid #00e5ff !important;border-radius:12px !important;text-decoration:none !important;text-transform:uppercase !important}html.avstv-active article.TPost.Single a.watch_button_more.avstv-focused{background:#ffffff !important;color:#04131f !important;-webkit-transform:scale(1.06) !important;transform:scale(1.06) !important}html.avstv-active .MovieInfo.TPost.Single{background:#111827 !important;border:1px solid #1f2d45 !important;border-radius:16px !important;padding:24px !important;margin-bottom:30px !important}html.avstv-active #watch-block{background:transparent !important;margin:0 0 28px 0 !important;padding:0 !important}html.avstv-active #media-player-box{position:relative !important;width:100% !important;max-width:1240px !important;height:0 !important;padding-top:56.25% !important;margin:0 auto 20px auto !important;background:#000000 !important;border:2px solid #233350 !important;border-radius:16px !important;overflow:hidden !important;box-shadow:0 18px 46px rgba(0,0,0,0.65) !important}html.avstv-active #media-player-box > #media-player{position:absolute !important;top:0 !important;left:0 !important;width:100% !important;height:100% !important}html.avstv-active #media-player iframe,html.avstv-active #media-player video{width:100% !important;height:100% !important;border:0 !important}html.avstv-active #watch-block .MovieTabNav.ControlPlayer{display:none !important}#avstv-watch-controls{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:center;justify-content:center;-webkit-align-items:center;align-items:center;max-width:1240px;margin:0 auto 22px auto}.avstv-ctrl-btn{display:inline-block;background:#162033;color:#f1f5f9 !important;border:2px solid #2a3a57;border-radius:999px;font-size:19px;font-weight:700;padding:12px 26px;margin:0 8px 10px 8px;cursor:pointer;text-decoration:none !important}.avstv-ctrl-btn.avstv-focused{background:#082f49 !important;color:#ffffff !important}html.avstv-active #links-backup{display:-webkit-flex !important;display:flex !important;-webkit-flex-wrap:wrap !important;flex-wrap:wrap !important;-webkit-justify-content:center !important;justify-content:center !important;margin:0 auto 20px auto !important;max-width:1240px !important}html.avstv-active #links-backup a{display:inline-block !important;background:#131c2e !important;color:#cbd5e1 !important;border:2px solid #263552 !important;border-radius:10px !important;padding:9px 18px !important;margin:4px 6px !important;font-size:17px !important;font-weight:700 !important;text-decoration:none !important}html.avstv-active #links-backup a.active{background:#082f49 !important;border-color:#00e5ff !important;color:#00e5ff !important}html.avstv-active #list-server{max-width:1240px !important;margin:0 auto 32px auto !important;padding:22px 24px !important;background:#0f1624 !important;border:1px solid #1e2c44 !important;border-radius:16px !important}html.avstv-active #list-server .schedule-enhanced{background:#131d30 !important;border:1px solid #1f304d !important;border-radius:12px !important;padding:12px 18px !important;margin-bottom:18px !important;color:#cbd5e1 !important}html.avstv-active #list-server .schedule-enhanced .highlight{color:#00e5ff !important}html.avstv-active #list-server h3.server-name{font-size:20px !important;font-weight:700 !important;color:#94a3b8 !important;margin:0 0 14px 0 !important}html.avstv-active #list-server ul.list-episode{display:-webkit-flex !important;display:flex !important;-webkit-flex-wrap:wrap !important;flex-wrap:wrap !important;list-style:none !important;margin:0 -8px !important;padding:0 !important;max-height:none !important;overflow:visible !important}html.avstv-active #list-server ul.list-episode li.episode{width:12.5% !important;padding:0 8px 14px 8px !important;margin:0 !important;float:none !important}html.avstv-active #list-server ul.list-episode li.episode a.episode-link{display:block !important;width:100% !important;height:58px !important;line-height:54px !important;text-align:center !important;font-size:20px !important;font-weight:700 !important;background:#141e31 !important;color:#e2e8f0 !important;border:2px solid #263552 !important;border-radius:12px !important;padding:0 8px !important;text-decoration:none !important;box-shadow:none !important;overflow:hidden !important;white-space:nowrap !important}html.avstv-active #list-server ul.list-episode li.episode a.episode-link.active,html.avstv-active #list-server ul.list-episode li.episode.active a.episode-link{background:#082f49 !important;border-color:#00e5ff !important;color:#ffffff !important;box-shadow:0 0 16px rgba(0,229,255,0.35) !important}html.avstv-cinema,html.avstv-cinema body{overflow:hidden !important}html.avstv-cinema #avstv-topbar,html.avstv-cinema #avstv-hintbar{display:none !important}html.avstv-cinema #media-player-box{position:fixed !important;top:0 !important;left:0 !important;width:100vw !important;height:100vh !important;max-width:none !important;padding-top:0 !important;margin:0 !important;border:none !important;border-radius:0 !important;z-index:99990 !important;background:#000000 !important}#avstv-hintbar{position:fixed;left:0;right:0;bottom:0;height:44px;z-index:8900;background:#0b101d;border-top:1px solid #1b253a;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:15px;color:#94a3b8}.avstv-hint-item{margin:0 16px;white-space:nowrap}.avstv-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:middle}.avstv-dot-red{background:#ef4444}.avstv-dot-green{background:#22c55e}.avstv-dot-yellow{background:#eab308}.avstv-dot-blue{background:#3b82f6}#avstv-toast{position:fixed;top:102px;right:3.2%;z-index:99995;background:#0f1d33;color:#f8fafc;border:2px solid #00e5ff;border-radius:12px;padding:12px 22px;font-size:18px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,0.6);display:none}";
 
   /* --- config.js --- */
 /*
@@ -22,7 +22,7 @@
  */
 
 var AVS_CONFIG = {
-  version: '1.0.1',
+  version: '1.0.2',
 
   // Keyword tokens of script/iframe/image/link URLs to block from loading
   blockedUrlPatterns: [
@@ -106,6 +106,8 @@ var AVS_CONFIG = {
     '.MovieListSldCn',
     '.TPMvCn',
     '.social-button',
+    '.announcement',
+    '.notif-300',
     '#loading'
   ],
 
@@ -156,6 +158,402 @@ var AVS_CONFIG = {
     { id: 'avstv-nav-top', label: 'Top', href: '/bang-xep-hang/day.html' }
   ]
 };
+
+
+  /* --- player.js --- */
+/*
+ * AnimeVietsub TV - ES5 Compatibility Polyfills & Watch Player Fallback (Chromium 47/56)
+ * Fixes infinite "Đang tải phim" spinner when site's pl.watchbk2.js fails to parse/run
+ * on Samsung Tizen 3.0 (Chromium 47) & Tizen 4.0 (Chromium 56).
+ */
+
+var AVS_PLAYER = (function () {
+  var mounted = false;
+  var backupBound = false;
+  var backupLoaded = false;
+
+  function installPolyfills() {
+    if (!String.prototype.padStart) {
+      String.prototype.padStart = function (targetLength, padString) {
+        var str = String(this);
+        var len = targetLength >> 0;
+        var pad = String(typeof padString !== 'undefined' ? padString : ' ');
+        if (str.length >= len || !pad) return str;
+        var needed = len - str.length;
+        var prefix = '';
+        while (prefix.length < needed) {
+          prefix += pad;
+        }
+        return prefix.slice(0, needed) + str;
+      };
+    }
+
+    if (!String.prototype.padEnd) {
+      String.prototype.padEnd = function (targetLength, padString) {
+        var str = String(this);
+        var len = targetLength >> 0;
+        var pad = String(typeof padString !== 'undefined' ? padString : ' ');
+        if (str.length >= len || !pad) return str;
+        var needed = len - str.length;
+        var suffix = '';
+        while (suffix.length < needed) {
+          suffix += pad;
+        }
+        return str + suffix.slice(0, needed);
+      };
+    }
+
+    if (!String.prototype.includes) {
+      String.prototype.includes = function (search, start) {
+        if (search instanceof RegExp) return false;
+        return this.indexOf(search, start || 0) !== -1;
+      };
+    }
+
+    if (!Array.prototype.includes) {
+      Array.prototype.includes = function (searchElement, fromIndex) {
+        var len = this.length >>> 0;
+        if (len === 0) return false;
+        var n = fromIndex | 0;
+        var k = Math.max(n >= 0 ? n : len - Math.abs(n), 0);
+        while (k < len) {
+          if (this[k] === searchElement || (this[k] !== this[k] && searchElement !== searchElement)) {
+            return true;
+          }
+          k++;
+        }
+        return false;
+      };
+    }
+
+    if (typeof window.IntersectionObserver === 'undefined') {
+      window.IntersectionObserver = function (callback) {
+        this._cb = callback;
+      };
+      window.IntersectionObserver.prototype.observe = function (el) {
+        var self = this;
+        setTimeout(function () {
+          try {
+            if (typeof self._cb === 'function') {
+              self._cb([{ isIntersecting: true, target: el, intersectionRatio: 1 }], self);
+            }
+          } catch (e) {}
+        }, 120);
+      };
+      window.IntersectionObserver.prototype.unobserve = function () {};
+      window.IntersectionObserver.prototype.disconnect = function () {};
+    }
+  }
+
+  function hasActivePlayer() {
+    var box = document.getElementById('media-player');
+    if (!box) return false;
+    return !!(
+      box.querySelector('iframe') ||
+      box.querySelector('video') ||
+      box.querySelector('.jwplayer')
+    );
+  }
+
+  function escapeAttr(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function extractInlinePlayerData() {
+    if (window.PLAYER_DATA && window.PLAYER_DATA.playTech) {
+      return window.PLAYER_DATA;
+    }
+    try {
+      var scripts = document.getElementsByTagName('script');
+      for (var i = 0; i < scripts.length; i++) {
+        var txt = scripts[i].textContent || scripts[i].innerHTML || '';
+        if (txt.indexOf('PLAYER_DATA') === -1) continue;
+        var m = txt.match(/window\.PLAYER_DATA\s*=\s*(\{[\s\S]*?\})\s*;/);
+        if (m && m[1]) {
+          var parsed = JSON.parse(m[1]);
+          if (parsed && parsed.playTech) {
+            window.PLAYER_DATA = parsed;
+            return parsed;
+          }
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function extractWatchMeta() {
+    var epId = '';
+    var filmId = '';
+    var epHash = '';
+
+    if (window.filmInfo) {
+      if (window.filmInfo.episodeID) epId = String(window.filmInfo.episodeID);
+      if (window.filmInfo.filmID) filmId = String(window.filmInfo.filmID);
+    }
+    if (!epId && window._epID) epId = String(window._epID);
+    if (!epHash && window._epHash) epHash = String(window._epHash);
+
+    if (!epId || !filmId || !epHash) {
+      try {
+        var scripts = document.getElementsByTagName('script');
+        for (var i = 0; i < scripts.length; i++) {
+          var txt = scripts[i].textContent || '';
+          if (!epId) {
+            var mEp = txt.match(/filmInfo\.episodeID\s*=\s*parseInt\(['"](\d+)['"]\)/) ||
+                      txt.match(/window\._epID\s*=\s*(\d+)/);
+            if (mEp) epId = mEp[1];
+          }
+          if (!filmId) {
+            var mFilm = txt.match(/filmInfo\.filmID\s*=\s*parseInt\(['"](\d+)['"]\)/);
+            if (mFilm) filmId = mFilm[1];
+          }
+          if (!epHash) {
+            var mHash = txt.match(/window\._epHash\s*=\s*['"]([^'"]+)['"]/);
+            if (mHash) epHash = mHash[1];
+          }
+        }
+      } catch (e) {}
+    }
+
+    if (!epHash && epId) {
+      var a = document.querySelector('#list-server ul.list-episode a.episode-link[data-id="' + epId + '"]');
+      if (a) epHash = a.getAttribute('data-hash') || '';
+    }
+
+    return { epId: epId, filmId: filmId, epHash: epHash };
+  }
+
+  function postForm(url, params, onOk, onErr) {
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', url, true);
+      xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+      xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            var data = JSON.parse(xhr.responseText);
+            if (onOk) onOk(data);
+          } catch (e) {
+            if (onErr) onErr(e);
+          }
+        } else if (onErr) {
+          onErr(new Error('HTTP ' + xhr.status));
+        }
+      };
+
+      var pairs = [];
+      for (var k in params) {
+        if (Object.prototype.hasOwnProperty.call(params, k)) {
+          pairs.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+        }
+      }
+      xhr.send(pairs.join('&'));
+    } catch (e) {
+      if (onErr) onErr(e);
+    }
+  }
+
+  function renderPlayerData(f) {
+    var box = document.getElementById('media-player');
+    if (!box || !f) return false;
+
+    var loader = document.getElementById('player-loading');
+    if (loader) loader.style.display = 'none';
+
+    var tech = String(f.playTech || '').toLowerCase();
+
+    if (tech === 'iframe' && typeof f.link === 'string' && f.link) {
+      box.innerHTML =
+        '<iframe id="avstv-player-iframe" src="' + escapeAttr(f.link) +
+        '" width="100%" height="100%" frameborder="0" scrolling="no" allowfullscreen="allowfullscreen" allow="autoplay; fullscreen" tabindex="0"></iframe>';
+      mounted = true;
+      return true;
+    }
+
+    if (tech === 'embed' && typeof f.link === 'string' && f.link) {
+      var url = f.link;
+      if (url.indexOf('drive.google.com') !== -1) {
+        url = url.replace('/view', '/preview').replace('drive.google.com', 'docs.google.com');
+      } else if (url.indexOf('youtube.com') !== -1 && url.indexOf('watch?v=') !== -1) {
+        url = url.replace('watch?v=', 'embed/') + '?autoplay=1';
+      }
+      box.innerHTML =
+        '<iframe id="avstv-player-iframe" src="' + escapeAttr(url) +
+        '" width="100%" height="100%" frameborder="0" scrolling="no" allowfullscreen="allowfullscreen" allow="autoplay; fullscreen" tabindex="0"></iframe>';
+      mounted = true;
+      return true;
+    }
+
+    if ((tech === 'api' || tech === 'all') && f.link) {
+      if (typeof f.link === 'string') {
+        box.innerHTML =
+          '<div style="display:table;width:100%;height:100%;background:#000;color:#f1f5f9;text-align:center;">' +
+          '<span style="display:table-cell;vertical-align:middle;font-size:22px;padding:24px;">' + f.link + '</span></div>';
+        mounted = true;
+        return true;
+      }
+
+      if (Object.prototype.toString.call(f.link) === '[object Array]' && f.link.length > 0) {
+        var sources = [];
+        for (var i = 0; i < f.link.length; i++) {
+          var item = f.link[i];
+          if (item && item.file) {
+            sources.push({
+              file: String(item.file).replace('&http', 'http'),
+              label: item.label || 'HD',
+              type: item.type || 'hls'
+            });
+          }
+        }
+        if (sources.length) {
+          if (typeof window.jwplayer === 'function') {
+            try {
+              window.jwplayer('media-player').setup({
+                sources: sources,
+                width: '100%',
+                height: '100%',
+                autostart: true
+              });
+              mounted = true;
+              return true;
+            } catch (e) {}
+          }
+          box.innerHTML =
+            '<video controls="controls" autoplay="autoplay" playsinline="playsinline" style="width:100%;height:100%;background:#000;" src="' +
+            escapeAttr(sources[0].file) + '"></video>';
+          mounted = true;
+          return true;
+        }
+      }
+    }
+
+    return false;
+  }
+
+  function bindBackupSwitcher() {
+    if (backupBound) return;
+    var container = document.getElementById('links-backup');
+    if (!container) return;
+    backupBound = true;
+
+    container.addEventListener('click', function (e) {
+      if (typeof window.AnimeVsub === 'function') return;
+      var target = e.target;
+      while (target && target !== container) {
+        if (target.tagName && target.tagName.toUpperCase() === 'A') {
+          e.preventDefault();
+          var links = container.querySelectorAll('a');
+          for (var i = 0; i < links.length; i++) {
+            links[i].className = (links[i].className || '').replace(/\bactive\b/g, '').replace(/\s+/g, ' ');
+          }
+          target.className = (target.className ? target.className + ' ' : '') + 'active';
+
+          var bId = target.getAttribute('data-id') || '';
+          var bPlay = target.getAttribute('data-play') || '';
+          var bHref = target.getAttribute('data-href') || '';
+          postForm(
+            window.location.origin + '/ajax/player',
+            { link: bHref, play: bPlay, id: bId, backuplinks: 1 },
+            function (res) {
+              if (res && res.success == 1) {
+                renderPlayerData(res);
+              }
+            }
+          );
+          return;
+        }
+        target = target.parentNode;
+      }
+    }, false);
+  }
+
+  function loadBackupServers(epId) {
+    if (backupLoaded || !epId) return;
+    var container = document.getElementById('links-backup');
+    if (!container) return;
+    if (container.querySelectorAll('a').length > 0) {
+      backupLoaded = true;
+      return;
+    }
+    backupLoaded = true;
+    postForm(
+      window.location.origin + '/ajax/player',
+      { episodeId: epId, backup: 1 },
+      function (res) {
+        if (res && res.success == 1 && res.html) {
+          container.innerHTML = res.html;
+          bindBackupSwitcher();
+        }
+      }
+    );
+  }
+
+  function ensurePlayerMounted() {
+    var box = document.getElementById('media-player');
+    if (!box) return;
+
+    bindBackupSwitcher();
+
+    if (hasActivePlayer()) {
+      mounted = true;
+      return;
+    }
+
+    var data = extractInlinePlayerData();
+    var meta = extractWatchMeta();
+
+    if (data && renderPlayerData(data)) {
+      if (meta.epId || data.episode_id) {
+        loadBackupServers(meta.epId || String(data.episode_id));
+      }
+      return;
+    }
+
+    if (meta.epHash && meta.filmId) {
+      postForm(
+        window.location.origin + '/ajax/player',
+        { link: meta.epHash, id: meta.filmId },
+        function (res) {
+          if (res && !hasActivePlayer()) {
+            renderPlayerData(res);
+          }
+          if (meta.epId) loadBackupServers(meta.epId);
+        }
+      );
+    }
+  }
+
+  function initWatchPage() {
+    if (!document.getElementById('media-player')) return;
+    // Give site's own script a brief window; if pl.watchbk2.js failed to parse on Chromium 47/56, take over cleanly
+    setTimeout(function () {
+      if (!hasActivePlayer() && typeof window.AnimeVsub !== 'function') {
+        ensurePlayerMounted();
+      }
+    }, 450);
+
+    setTimeout(function () {
+      if (!hasActivePlayer()) {
+        ensurePlayerMounted();
+      }
+    }, 1400);
+  }
+
+  return {
+    installPolyfills: installPolyfills,
+    initWatchPage: initWatchPage,
+    ensurePlayerMounted: ensurePlayerMounted,
+    extractInlinePlayerData: extractInlinePlayerData,
+    renderPlayerData: renderPlayerData,
+    hasActivePlayer: hasActivePlayer
+  };
+})();
 
 
   /* --- blocker.js --- */
@@ -740,6 +1138,10 @@ var AVS_UI = (function () {
       if (root.className.indexOf('avstv-cinema') === -1) {
         root.className += ' avstv-cinema';
       }
+      var frame = box.querySelector('iframe');
+      if (frame && frame.focus) {
+        try { frame.focus(); } catch (e) {}
+      }
       showToast('Ch\u1ebf \u0111\u1ed9 to\u00e0n m\u00e0n h\u00ecnh (b\u1ea5m Back ho\u1eb7c V\u00e0ng \u0111\u1ec3 tho\u00e1t)', 2400);
     } else {
       root.className = root.className.replace(/\bavstv-cinema\b/g, '').replace(/\s+/g, ' ');
@@ -863,6 +1265,7 @@ var AVS_REMOTE = (function () {
     '#links-backup a',
     '#list-server ul.list-episode li.episode a.episode-link',
     'ul.MovieList > li.TPostMv > article.TPost > a',
+    'main section > a.viewall',
     '.wp-pagenavi a'
   ].join(', ');
 
@@ -877,6 +1280,43 @@ var AVS_REMOTE = (function () {
         }
       }
     } catch (e) {}
+  }
+
+  function getScrollY() {
+    return window.pageYOffset ||
+      (document.scrollingElement && document.scrollingElement.scrollTop) ||
+      (document.documentElement && document.documentElement.scrollTop) ||
+      (document.body && document.body.scrollTop) || 0;
+  }
+
+  function getScrollX() {
+    return window.pageXOffset ||
+      (document.scrollingElement && document.scrollingElement.scrollLeft) ||
+      (document.documentElement && document.documentElement.scrollLeft) ||
+      (document.body && document.body.scrollLeft) || 0;
+  }
+
+  function setScrollY(y) {
+    var target = y < 0 ? 0 : Math.round(y);
+    try { window.scrollTo(0, target); } catch (e) {}
+    try {
+      if (document.scrollingElement) document.scrollingElement.scrollTop = target;
+    } catch (e) {}
+    try {
+      if (document.documentElement) document.documentElement.scrollTop = target;
+    } catch (e) {}
+    try {
+      if (document.body) document.body.scrollTop = target;
+    } catch (e) {}
+  }
+
+  function isInsideTopbar(el) {
+    var node = el;
+    while (node && node !== document) {
+      if (node.id === 'avstv-topbar') return true;
+      node = node.parentNode;
+    }
+    return false;
   }
 
   function isVisible(el) {
@@ -903,8 +1343,18 @@ var AVS_REMOTE = (function () {
 
   function toAbsRect(el) {
     var r = el.getBoundingClientRect();
-    var sx = window.pageXOffset || document.documentElement.scrollLeft || 0;
-    var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (isInsideTopbar(el)) {
+      return {
+        left: r.left,
+        top: r.top,
+        right: r.right,
+        bottom: r.bottom,
+        width: r.width,
+        height: r.height
+      };
+    }
+    var sx = getScrollX();
+    var sy = getScrollY();
     return {
       left: r.left + sx,
       top: r.top + sy,
@@ -917,15 +1367,38 @@ var AVS_REMOTE = (function () {
 
   function scrollIntoSafeView(el) {
     if (!el || !el.getBoundingClientRect) return;
-    var r = el.getBoundingClientRect();
-    var vh = window.innerHeight || document.documentElement.clientHeight || 720;
-    var topMargin = 110;
-    var bottomMargin = 90;
+    if (isInsideTopbar(el)) {
+      setScrollY(0);
+      return;
+    }
 
-    if (r.top < topMargin) {
-      window.scrollBy(0, r.top - topMargin - 40);
-    } else if (r.bottom > vh - bottomMargin) {
-      window.scrollBy(0, r.bottom - (vh - bottomMargin) + 40);
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 720;
+    var topMargin = 92;
+    var bottomMargin = 64;
+
+    if (r.top < topMargin || r.bottom > vh - bottomMargin) {
+      var curY = getScrollY();
+      var elAbsTop = r.top + curY;
+      var safeHeight = vh - topMargin - bottomMargin;
+      var targetY;
+
+      if (r.height < safeHeight) {
+        targetY = elAbsTop - topMargin - Math.round((safeHeight - r.height) / 2);
+      } else {
+        targetY = elAbsTop - topMargin - 12;
+      }
+      if (targetY < 0) targetY = 0;
+
+      setScrollY(targetY);
+
+      // Fallback for Tizen WebViews if window/body scrollTop did not move
+      var afterY = getScrollY();
+      if (Math.abs(afterY - curY) < 2 && Math.abs(targetY - curY) > 20) {
+        try {
+          el.scrollIntoView(r.top < topMargin);
+        } catch (e) {}
+      }
     }
   }
 
@@ -954,6 +1427,8 @@ var AVS_REMOTE = (function () {
       if (box && box.className.indexOf('avstv-focused') === -1) {
         box.className += ' avstv-focused';
       }
+    } else if (el.focus && el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') {
+      try { el.focus(); } catch (e) {}
     }
     scrollIntoSafeView(el);
   }
@@ -964,7 +1439,7 @@ var AVS_REMOTE = (function () {
     if (AVS_UI.isCinemaMode()) {
       AVS_UI.setCinemaMode(false);
     }
-    window.scrollTo(0, 0);
+    setScrollY(0);
     setFocus(input);
     try { input.focus(); } catch (e) {}
   }
@@ -1008,6 +1483,15 @@ var AVS_REMOTE = (function () {
     var nextIdx = AVS_SPATIAL.findNextIndex(curRect, rects, direction);
     if (nextIdx !== -1) {
       setFocus(filtered[nextIdx]);
+      return;
+    }
+
+    // Edge scroll fallback so pressing Down/Up at the edge still reveals remaining page content
+    var vh = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 720;
+    if (direction === 'down') {
+      setScrollY(getScrollY() + Math.round(vh * 0.5));
+    } else if (direction === 'up') {
+      setScrollY(Math.max(0, getScrollY() - Math.round(vh * 0.5)));
     }
   }
 
@@ -1035,7 +1519,14 @@ var AVS_REMOTE = (function () {
     var tag = (currentEl.tagName || '').toUpperCase();
     if (tag === 'A') {
       var href = currentEl.getAttribute('href');
-      if (href && href !== '#' && href.indexOf('javascript:') !== 0 && !currentEl.getAttribute('data-play')) {
+      var isBackupBtn = currentEl.parentNode && currentEl.parentNode.id === 'links-backup';
+      if (
+        href &&
+        href !== '#' &&
+        href.indexOf('javascript:') !== 0 &&
+        !isBackupBtn &&
+        (!currentEl.getAttribute('data-play') || typeof window.AnimeVsub !== 'function')
+      ) {
         window.location.href = currentEl.href;
         return;
       }
@@ -1092,7 +1583,6 @@ var AVS_REMOTE = (function () {
       } catch (e) {}
     }
 
-    // Fallback: best-effort postMessage to embedded iframe player
     var iframe = document.querySelector('#media-player iframe');
     if (iframe && iframe.contentWindow) {
       try {
@@ -1119,21 +1609,40 @@ var AVS_REMOTE = (function () {
     }
   }
 
+  function consumeKey(e) {
+    if (e.preventDefault) e.preventDefault();
+    if (e.stopPropagation) e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+  }
+
+  function resolveKeyCode(e) {
+    var code = e.keyCode || e.which || 0;
+    if (code) return code;
+    var k = e.key || '';
+    var K = AVS_CONFIG.keys;
+    if (k === 'ArrowLeft' || k === 'Left') return K.LEFT;
+    if (k === 'ArrowUp' || k === 'Up') return K.UP;
+    if (k === 'ArrowRight' || k === 'Right') return K.RIGHT;
+    if (k === 'ArrowDown' || k === 'Down') return K.DOWN;
+    if (k === 'Enter') return K.ENTER;
+    if (k === 'Escape' || k === 'XF86Back' || k === 'GoBack') return K.BACK_TIZEN;
+    return 0;
+  }
+
   function onKeyDown(e) {
-    var code = e.keyCode || e.which;
+    var code = resolveKeyCode(e);
     var K = AVS_CONFIG.keys;
     var active = document.activeElement;
     var inInput = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
 
-    // Allow normal typing inside search box except Down / Escape / Tizen Back
     if (inInput) {
       if (code === K.BACK_TIZEN || code === K.BACK_ESC) {
-        e.preventDefault();
+        consumeKey(e);
         active.blur();
         return;
       }
       if (code === K.DOWN) {
-        e.preventDefault();
+        consumeKey(e);
         active.blur();
         move('down');
         return;
@@ -1141,74 +1650,73 @@ var AVS_REMOTE = (function () {
       return;
     }
 
-    // Inside Cinema mode, only Back, Yellow, Green, Media keys, and Channel keys act
     if (AVS_UI.isCinemaMode()) {
       if (code === K.BACK_TIZEN || code === K.BACK_ESC || code === K.BACK_BS || code === K.YELLOW) {
-        e.preventDefault();
+        consumeKey(e);
         AVS_UI.setCinemaMode(false);
         return;
       }
       if (code === K.GREEN || code === K.CH_UP) {
-        e.preventDefault();
+        consumeKey(e);
         AVS_UI.goToNextEpisode();
         return;
       }
       if (code === K.CH_DOWN) {
-        e.preventDefault();
+        consumeKey(e);
         AVS_UI.goToPrevEpisode();
         return;
       }
-      if (code === K.PLAY_PAUSE) { e.preventDefault(); controlMedia('playpause'); return; }
-      if (code === K.PLAY) { e.preventDefault(); controlMedia('play'); return; }
-      if (code === K.PAUSE) { e.preventDefault(); controlMedia('pause'); return; }
-      if (code === K.REWIND || code === K.LEFT) { e.preventDefault(); controlMedia('rw'); return; }
-      if (code === K.FAST_FORWARD || code === K.RIGHT) { e.preventDefault(); controlMedia('ff'); return; }
+      if (code === K.PLAY_PAUSE) { consumeKey(e); controlMedia('playpause'); return; }
+      if (code === K.PLAY) { consumeKey(e); controlMedia('play'); return; }
+      if (code === K.PAUSE) { consumeKey(e); controlMedia('pause'); return; }
+      if (code === K.REWIND || code === K.LEFT) { consumeKey(e); controlMedia('rw'); return; }
+      if (code === K.FAST_FORWARD || code === K.RIGHT) { consumeKey(e); controlMedia('ff'); return; }
       return;
     }
 
-    if (code === K.LEFT) { e.preventDefault(); move('left'); return; }
-    if (code === K.RIGHT) { e.preventDefault(); move('right'); return; }
-    if (code === K.UP) { e.preventDefault(); move('up'); return; }
-    if (code === K.DOWN) { e.preventDefault(); move('down'); return; }
-    if (code === K.ENTER) { e.preventDefault(); activateCurrent(); return; }
+    if (code === K.LEFT) { consumeKey(e); move('left'); return; }
+    if (code === K.RIGHT) { consumeKey(e); move('right'); return; }
+    if (code === K.UP) { consumeKey(e); move('up'); return; }
+    if (code === K.DOWN) { consumeKey(e); move('down'); return; }
+    if (code === K.ENTER) { consumeKey(e); activateCurrent(); return; }
 
     if (code === K.BACK_TIZEN || code === K.BACK_ESC || code === K.BACK_BS) {
-      e.preventDefault();
+      consumeKey(e);
       handleBack();
       return;
     }
 
     if (code === K.RED) {
-      e.preventDefault();
+      consumeKey(e);
       focusSearchInput();
       return;
     }
     if (code === K.GREEN || code === K.CH_UP) {
-      e.preventDefault();
+      consumeKey(e);
       AVS_UI.goToNextEpisode();
       return;
     }
     if (code === K.CH_DOWN) {
-      e.preventDefault();
+      consumeKey(e);
       AVS_UI.goToPrevEpisode();
       return;
     }
     if (code === K.YELLOW) {
-      e.preventDefault();
+      consumeKey(e);
       AVS_UI.toggleCinemaMode();
       return;
     }
     if (code === K.BLUE) {
-      e.preventDefault();
+      consumeKey(e);
       window.location.href = '/';
       return;
     }
 
-    if (code === K.PLAY_PAUSE) { e.preventDefault(); controlMedia('playpause'); return; }
-    if (code === K.PLAY) { e.preventDefault(); controlMedia('play'); return; }
-    if (code === K.PAUSE) { e.preventDefault(); controlMedia('pause'); return; }
-    if (code === K.REWIND) { e.preventDefault(); controlMedia('rw'); return; }
-    if (code === K.FAST_FORWARD) { e.preventDefault(); controlMedia('ff'); return; }
+    if (code === K.PLAY_PAUSE) { consumeKey(e); controlMedia('playpause'); return; }
+    if (code === K.PLAY) { consumeKey(e); controlMedia('play'); return; }
+    if (code === K.PAUSE) { consumeKey(e); controlMedia('pause'); return; }
+    if (code === K.REWIND) { consumeKey(e); controlMedia('rw'); return; }
+    if (code === K.FAST_FORWARD) { consumeKey(e); controlMedia('ff'); return; }
   }
 
   function matchesSelector(el, selector) {
@@ -1220,8 +1728,7 @@ var AVS_REMOTE = (function () {
 
   function init() {
     registerTizenKeys();
-    document.addEventListener('keydown', onKeyDown, true);
-    // Sync focus if user clicks with magic remote pointer or mouse
+    window.addEventListener('keydown', onKeyDown, true);
     document.addEventListener('mouseover', function (e) {
       var node = e.target;
       while (node && node !== document.body) {
@@ -1258,12 +1765,13 @@ var AVS_REMOTE = (function () {
 
   window.__AVS_TV_LOADED__ = true;
 
-  // Phase 1: Document-start hooks (before site scripts & ads run)
+  // Phase 1: Polyfills + Document-start hooks (before site scripts & ads run)
+  AVS_PLAYER.installPolyfills();
   AVS_BLOCKER.initEarly();
   AVS_UI.markHtmlActive();
   AVS_UI.injectCss(AVS_TV_CSS);
 
-  // Phase 2: DOM Ready UI construction + Remote engine
+  // Phase 2: DOM Ready UI construction + Remote engine + Watch player fallback
   function onReady() {
     if (!document.body) {
       setTimeout(onReady, 50);
@@ -1272,6 +1780,7 @@ var AVS_REMOTE = (function () {
     AVS_UI.injectCss(AVS_TV_CSS);
     AVS_BLOCKER.initDom();
     AVS_UI.initDom();
+    AVS_PLAYER.initWatchPage();
     AVS_REMOTE.init();
   }
 
@@ -1281,10 +1790,11 @@ var AVS_REMOTE = (function () {
     onReady();
   }
 
-  // Re-ensure CSS & clean ads after full window load (handles late-injected popups)
+  // Re-ensure CSS, clean ads, and ensure watch player mounted after full window load
   window.addEventListener('load', function () {
     AVS_BLOCKER.scrubAds(document);
     AVS_UI.initDom();
+    AVS_PLAYER.ensurePlayerMounted();
   });
 })();
 

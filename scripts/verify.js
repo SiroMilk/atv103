@@ -192,8 +192,87 @@ function testManifest() {
   console.log('[PASS] TizenBrew package.json manifest schema valid');
 }
 
+function testScrollCompatibility() {
+  var css = fs.readFileSync(path.join(ROOT, 'src', 'tv-ui.css'), 'utf8');
+  assert.ok(/html\.avstv-active body\s*\{[^}]*overflow:\s*visible\s*!important/.test(css), 'body must use overflow: visible so Chromium 47/56 root scroll works');
+  assert.ok(css.indexOf('.announcement') !== -1, 'announcement banner must be hidden on TV');
+
+  var remoteCode = fs.readFileSync(path.join(ROOT, 'src', 'remote.js'), 'utf8');
+  assert.ok(remoteCode.indexOf('document.body.scrollTop') !== -1, 'remote.js must support document.body.scrollTop for Chromium 47/56');
+  assert.ok(remoteCode.indexOf('scrollIntoView') !== -1, 'remote.js must keep scrollIntoView fallback');
+  assert.ok(remoteCode.indexOf('main section > a.viewall') !== -1, 'viewall links must be focusable');
+  console.log('[PASS] Chromium 47/56 scroll & overscan compatibility checks');
+}
+
+function testPlayerFallback() {
+  var code = fs.readFileSync(path.join(ROOT, 'src', 'player.js'), 'utf8');
+  var watchPath = path.join(TMP_PROBE, 'watch.html');
+  var scriptText = '';
+  if (fs.existsSync(watchPath)) {
+    var html = fs.readFileSync(watchPath, 'utf8');
+    var m = html.match(/window\.PLAYER_DATA\s*=\s*\{[\s\S]*?\};/);
+    assert.ok(m, 'watch.html should contain inline window.PLAYER_DATA');
+    scriptText = m[0];
+  } else {
+    scriptText = 'window.PLAYER_DATA = {"playTech":"iframe","link":"https://example.local/player/abc","episode_id":"1"};';
+  }
+
+  var mediaPlayerEl = {
+    innerHTML: '<center>Đang tải phim, vui lòng đợi trong giây lát..</center>',
+    querySelector: function (sel) {
+      if (sel === 'iframe' && this.innerHTML.indexOf('<iframe') !== -1) return { tagName: 'IFRAME' };
+      return null;
+    }
+  };
+  var loaderEl = { style: { display: 'block' } };
+
+  var sandbox = {
+    document: {
+      getElementById: function (id) {
+        if (id === 'media-player') return mediaPlayerEl;
+        if (id === 'player-loading') return loaderEl;
+        return null;
+      },
+      getElementsByTagName: function (tag) {
+        if (tag === 'script') return [{ textContent: scriptText }];
+        return [];
+      },
+      querySelector: function () { return null; }
+    },
+    location: { origin: 'https://test.local' },
+    setTimeout: setTimeout,
+    clearTimeout: clearTimeout
+  };
+  sandbox.window = sandbox;
+
+  // Simulate Chromium 47 missing padStart and IntersectionObserver
+  vm.runInNewContext(
+    'delete String.prototype.padStart; delete Array.prototype.includes;\n' +
+    code + '\nthis.__player = AVS_PLAYER;',
+    sandbox
+  );
+
+  var player = sandbox.__player;
+  player.installPolyfills();
+  assert.strictEqual(vm.runInNewContext('"5".padStart(2, "0")', sandbox), '05', 'padStart polyfill must work');
+  assert.strictEqual(typeof sandbox.IntersectionObserver, 'function', 'IntersectionObserver shim must be installed');
+
+  var extracted = player.extractInlinePlayerData();
+  assert.ok(extracted && extracted.playTech === 'iframe' && extracted.link, 'extractInlinePlayerData must parse inline PLAYER_DATA');
+
+  assert.strictEqual(player.hasActivePlayer(), false, 'before mount hasActivePlayer must be false');
+  var ok = player.renderPlayerData(extracted);
+  assert.strictEqual(ok, true, 'renderPlayerData must succeed for iframe');
+  assert.strictEqual(player.hasActivePlayer(), true, 'after mount hasActivePlayer must be true');
+  assert.ok(mediaPlayerEl.innerHTML.indexOf('<iframe') !== -1 && mediaPlayerEl.innerHTML.indexOf(extracted.link) !== -1, 'iframe must be injected with player URL');
+  assert.strictEqual(loaderEl.style.display, 'none', '#player-loading must be hidden');
+  console.log('[PASS] ES5 player fallback & Chromium 47/56 polyfills (6/6 assertions)');
+}
+
 testManifest();
 testSpatialNavigation();
 testBlockerInSandbox();
 testLiveHtmlSelectors();
+testScrollCompatibility();
+testPlayerFallback();
 console.log('ALL VERIFICATION CHECKS PASSED');

@@ -215,6 +215,10 @@ var AVS_UI = (function () {
       if (root.className.indexOf('avstv-cinema') === -1) {
         root.className += ' avstv-cinema';
       }
+      var frame = box.querySelector('iframe');
+      if (frame && frame.focus) {
+        try { frame.focus(); } catch (e) {}
+      }
       showToast('Ch\u1ebf \u0111\u1ed9 to\u00e0n m\u00e0n h\u00ecnh (b\u1ea5m Back ho\u1eb7c V\u00e0ng \u0111\u1ec3 tho\u00e1t)', 2400);
     } else {
       root.className = root.className.replace(/\bavstv-cinema\b/g, '').replace(/\s+/g, ' ');

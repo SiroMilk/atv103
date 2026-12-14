@@ -53,6 +53,8 @@ footer.Footer,
 .MovieListSldCn,
 .TPMvCn,
 .social-button,
+.announcement,
+.notif-300,
 #loading,
 header.Header.MnBrCn {
   display: none !important;
@@ -61,8 +63,18 @@ header.Header.MnBrCn {
   overflow: hidden !important;
 }
 
-/* Base dark navy TV canvas */
-html.avstv-active,
+/* Base dark navy TV canvas (single root scroller for Chromium 47/56 compatibility) */
+html.avstv-active {
+  background: #090d16 !important;
+  background-color: #090d16 !important;
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 html.avstv-active body {
   background: #090d16 !important;
   background-color: #090d16 !important;
@@ -72,7 +84,10 @@ html.avstv-active body {
   line-height: 1.45 !important;
   margin: 0 !important;
   padding: 0 !important;
-  overflow-x: hidden !important;
+  height: auto !important;
+  min-height: 100% !important;
+  overflow: visible !important;
+  position: static !important;
 }
 
 html.avstv-active * {
@@ -82,10 +97,13 @@ html.avstv-active * {
 /* Force single full-width layout container */
 html.avstv-active #Tp-Wp,
 html.avstv-active .Body.Container,
+html.avstv-active .Content,
 html.avstv-active .TpRwCont,
 html.avstv-active .TpRwCont > main {
   width: 100% !important;
   max-width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
   margin: 0 !important;
   padding: 0 !important;
   float: none !important;
@@ -95,10 +113,10 @@ html.avstv-active .TpRwCont > main {
 }
 
 html.avstv-active .Body.Container {
-  max-width: 1760px !important;
-  width: 94% !important;
+  max-width: 1720px !important;
+  width: 91% !important;
   margin: 0 auto !important;
-  padding: 102px 0 96px 0 !important;
+  padding: 90px 0 84px 0 !important;
 }
 
 /* Native TV Top Navigation Bar */
@@ -107,7 +125,7 @@ html.avstv-active .Body.Container {
   top: 0;
   left: 0;
   right: 0;
-  height: 82px;
+  height: 74px;
   z-index: 9000;
   background-color: #0b101d;
   border-bottom: 1px solid #1b253a;
@@ -117,7 +135,7 @@ html.avstv-active .Body.Container {
   align-items: center;
   -webkit-justify-content: space-between;
   justify-content: space-between;
-  padding: 0 3.2%;
+  padding: 0 4.5%;
 }
 
 .avstv-brand {
@@ -408,6 +426,25 @@ html.avstv-active ul.MovieList > li.TPostMv span.Year {
   color: #94a3b8 !important;
   margin: 0 12px 12px 12px !important;
   text-align: left !important;
+}
+
+/* Section "Xem them" button */
+html.avstv-active main section > a.viewall {
+  display: inline-block !important;
+  margin: 4px 0 12px 0 !important;
+  padding: 11px 28px !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #e2e8f0 !important;
+  background: #131c2e !important;
+  border: 2px solid #263552 !important;
+  border-radius: 999px !important;
+  text-decoration: none !important;
+}
+
+html.avstv-active main section > a.viewall.avstv-focused {
+  background: #082f49 !important;
+  color: #ffffff !important;
 }
 
 /* Pagination */
